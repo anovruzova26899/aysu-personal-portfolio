@@ -1312,8 +1312,8 @@ button:focus-visible {
 .project-media {
   position: relative;
   display: flex;
-  min-height: 190px;
-  aspect-ratio: 1.55;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
   align-items: center;
   justify-content: center;
   flex-direction: column;
@@ -1340,6 +1340,7 @@ button:focus-visible {
   inset: 0;
   width: 100%;
   height: 100%;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: center;
 }
@@ -1655,10 +1656,6 @@ button:focus-visible {
     padding-block: 28px 42px;
   }
 
-  .project-media {
-    min-height: 220px;
-  }
-
   .project-card-content {
     padding-inline: 20px;
   }
@@ -1679,10 +1676,6 @@ button:focus-visible {
 
   .project-video-placeholder {
     aspect-ratio: 4 / 3;
-  }
-
-  .project-media {
-    min-height: 190px;
   }
 
   .projects-endnote {
