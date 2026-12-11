@@ -35,18 +35,6 @@ if (menuToggle && navigation) {
   });
 }
 
-const profileImage = document.querySelector(".portrait-image");
-const portraitFrame = document.querySelector(".portrait-frame");
-
-if (profileImage && portraitFrame) {
-  const showProfilePhoto = () => portraitFrame.classList.add("has-photo");
-  profileImage.addEventListener("load", showProfilePhoto, { once: true });
-
-  if (profileImage.complete && profileImage.naturalWidth > 0) {
-    showProfilePhoto();
-  }
-}
-
 const yearLabel = document.querySelector("#current-year");
 
 if (yearLabel) {
