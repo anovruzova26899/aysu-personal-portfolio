@@ -967,6 +967,18 @@ button:focus-visible {
   font-size: 12px;
 }
 
+.education-card h3 + .education-place {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.education-card .education-place + .education-place {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
 .education-symbol {
   display: grid;
   width: 55px;
@@ -982,6 +994,38 @@ button:focus-visible {
 .about-card-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 25px;
+}
+
+.interest-card-grid {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.skills-section {
+  grid-column: 1 / -1;
+}
+
+.skills-section > h3 {
+  margin: 0 0 16px;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.skills-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.activity-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   margin-top: 25px;
 }
@@ -1011,6 +1055,14 @@ button:focus-visible {
 
 .detail-card h3 {
   font-size: 22px;
+}
+
+.skills-card h4 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.025em;
 }
 
 .detail-card p,
@@ -1145,6 +1197,14 @@ button:focus-visible {
     gap: 25px;
   }
 
+  .interest-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .activity-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .about-emblem {
     width: min(100%, 290px);
   }
@@ -1209,6 +1269,18 @@ button:focus-visible {
   }
 
   .about-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .interest-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .activity-card-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1462,7 +1534,7 @@ button:focus-visible {
 }
 
 .project-learning {
-  margin-bottom: 20px;
+  margin-bottom: 0;
   padding: 14px 15px;
   border-left: 2px solid rgba(112, 43, 59, 0.6);
   background: rgba(238, 231, 220, 0.63);
@@ -1479,71 +1551,9 @@ button:focus-visible {
   line-height: 1.7;
 }
 
-.project-details {
-  margin-top: auto;
-  border-top: 1px solid var(--line);
-}
-
-.project-details summary {
-  display: flex;
-  min-height: 48px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  padding-block: 12px 0;
-  color: var(--ink);
-  cursor: pointer;
-  font-size: 11px;
-  list-style: none;
-  transition: color 180ms ease;
-}
-
-.project-details summary::-webkit-details-marker {
-  display: none;
-}
-
-.project-details summary::marker {
-  content: "";
-}
-
-.project-details summary:hover,
-.project-details[open] summary {
-  color: var(--burgundy);
-}
-
-.project-details-icon {
-  display: grid;
-  width: 25px;
-  aspect-ratio: 1;
-  flex: 0 0 auto;
-  place-items: center;
-  border: 1px solid rgba(112, 43, 59, 0.4);
-  border-radius: 50%;
-  color: var(--burgundy);
-  font-size: 16px;
-  transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
-}
-
-.project-details[open] .project-details-icon {
-  transform: rotate(45deg);
-  background: var(--burgundy);
-  color: var(--cream);
-}
-
-.project-details-content {
-  padding: 0 0 15px;
-  animation: rise-in 250ms both;
-}
-
-.project-details-content p {
-  margin: 0;
-  color: #57504b;
-  font-size: 11px;
-  line-height: 1.75;
-}
-
 .project-video {
-  margin-top: 21px;
+  margin-top: auto;
+  padding-top: 21px;
 }
 
 .project-video h3 {
@@ -1645,6 +1655,42 @@ button:focus-visible {
   width: min(10vw, 80px);
   height: 1px;
   background: rgba(112, 43, 59, 0.36);
+}
+
+.project-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 auto 44px;
+}
+
+.project-social-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 15px;
+  border: 1px solid var(--line);
+  background: rgba(238, 231, 220, 0.42);
+  color: var(--ink);
+  font-size: 11px;
+  text-decoration: none;
+  transition: transform 180ms ease, border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+}
+
+.project-social-link:hover {
+  transform: translateY(-2px);
+  border-color: rgba(112, 43, 59, 0.55);
+  background: rgba(238, 231, 220, 0.72);
+  color: var(--burgundy);
+}
+
+.project-social-link svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
 }
 
 @media (max-width: 900px) {
