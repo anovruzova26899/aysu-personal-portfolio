@@ -103,6 +103,7 @@ timelineButtons.forEach((button) => {
     next: 4,
   };
   const secretNames = ["map", "interests", "after-four"];
+  const miniTestActivities = ["know", "logic", "path"];
   const storyNotes = [
     "My journey with mathematics began long before university. Since childhood, I have been fascinated by numbers, patterns, and the logic behind problems.",
     "I value learning, patience, and personal growth. I believe that every new experience is an opportunity to develop and discover something new.",
@@ -150,13 +151,41 @@ timelineButtons.forEach((button) => {
       next: [],
     },
     secrets: [],
+    miniTests: {
+      knowAnswers: [null, null, null],
+      logicAnswers: [null, null, null],
+      pathChoice: null,
+      bonusAnswer: null,
+    },
   });
+
+  function isValidMiniTestState(value) {
+    const isChoice = (choice) =>
+      choice === null || (Number.isInteger(choice) && choice >= 0 && choice <= 2);
+    const isAnswerList = (answers) =>
+      Array.isArray(answers) && answers.length === 3 && answers.every(isChoice);
+
+    return value &&
+      typeof value === "object" &&
+      isAnswerList(value.knowAnswers) &&
+      isAnswerList(value.logicAnswers) &&
+      isChoice(value.pathChoice) &&
+      isChoice(value.bonusAnswer);
+  }
 
   let state;
   let loadNotice = "";
 
   function setStatus(message) {
     status.textContent = message;
+    status.classList.toggle("is-award", message.includes("Badge collected:"));
+    status.classList.toggle("is-secret", message.startsWith("Hidden discovery "));
+  }
+
+  function celebrateChallenge(panel) {
+    panel.classList.remove("is-celebrating");
+    void panel.offsetWidth;
+    panel.classList.add("is-celebrating");
   }
 
   function canCompleteLevel(level, value = state) {
@@ -199,6 +228,7 @@ timelineButtons.forEach((button) => {
       !value.explored ||
       typeof value.explored.education !== "boolean" ||
       !Array.isArray(value.secrets) ||
+      new Set(value.secrets).size !== value.secrets.length ||
       !value.secrets.every((secret) => secretNames.includes(secret))
     ) {
       return false;
@@ -219,17 +249,9 @@ timelineButtons.forEach((button) => {
       value.completed.some((complete, index) =>
         complete && !canCompleteLevel(index + 1, value),
       ) ||
-      value.completed.some((complete, index) =>
-        complete && !value.completed.slice(0, index).every(Boolean),
-      ) ||
       value.started !== (value.screen !== "welcome") ||
       (value.screen === "final" && !value.completed.every(Boolean))
     ) {
-      return false;
-    }
-
-    const firstIncomplete = value.completed.findIndex((complete) => !complete);
-    if (firstIncomplete !== -1 && value.activeLevel > firstIncomplete + 1) {
       return false;
     }
 
@@ -254,6 +276,13 @@ timelineButtons.forEach((button) => {
       if (!isValidSavedState(parsed)) {
         loadNotice = "Saved progress was incomplete or invalid, so this journey has started fresh.";
         return createDefaultState();
+      }
+
+      if (!isValidMiniTestState(parsed.miniTests)) {
+        if (parsed.miniTests !== undefined) {
+          loadNotice = "Saved mini-test progress was incomplete or invalid, so mini-tests have started fresh.";
+        }
+        parsed.miniTests = createDefaultState().miniTests;
       }
 
       return parsed;
@@ -282,7 +311,8 @@ timelineButtons.forEach((button) => {
   }
 
   function isLevelAvailable(level) {
-    return state.started && state.completed.slice(0, level - 1).every(Boolean);
+    return state.started && Number.isInteger(level) &&
+      level >= 1 && level <= levelNames.length;
   }
 
   function renderProgress() {
@@ -303,7 +333,7 @@ timelineButtons.forEach((button) => {
       meter.setAttribute("aria-valuenow", String(completedCount));
       meter.setAttribute(
         "aria-valuetext",
-        `${completedCount} of 7 discoveries complete, ${percentage}%`,
+        `${completedCount} of 7 levels complete, ${percentage}%`,
       );
     });
     experience.querySelectorAll("[data-progress-fill]").forEach((fill) => {
@@ -315,11 +345,13 @@ timelineButtons.forEach((button) => {
     experience.querySelectorAll("[data-map-level]").forEach((button) => {
       const level = Number(button.dataset.mapLevel);
       const complete = state.completed[level - 1];
-      const available = isLevelAvailable(level);
+      const preview = !state.started && welcome.contains(button);
+      const available = preview || isLevelAvailable(level);
       const current = state.screen === "hub" && state.activeLevel === level;
-      const number = button.querySelector("span");
+      const number = button.querySelector("[data-map-number]");
 
       button.disabled = !available;
+      button.dataset.locationName = levelNames[level - 1];
       button.classList.toggle("is-complete", complete);
       button.classList.toggle("is-current", current);
       button.setAttribute(
@@ -332,20 +364,135 @@ timelineButtons.forEach((button) => {
         button.removeAttribute("aria-current");
       }
       if (number) {
-        number.textContent = complete ? "✓" : String(level).padStart(2, "0");
+        number.textContent = String(level).padStart(2, "0");
       }
     });
   }
 
+  function isMiniActivityComplete(activity, miniTests = state.miniTests) {
+    if (activity === "path") {
+      return miniTests.pathChoice !== null;
+    }
+    if (activity === "bonus") {
+      return miniTests.bonusAnswer !== null;
+    }
+    return miniTests[`${activity}Answers`].every((answer) => answer !== null);
+  }
+
+  function areMiniTestsComplete(miniTests = state.miniTests) {
+    return miniTestActivities.every((activity) =>
+      isMiniActivityComplete(activity, miniTests),
+    );
+  }
+
+  function getMiniTestScore() {
+    let score = 0;
+    experience.querySelectorAll("[data-mini-question]").forEach((question) => {
+      const activity = question.closest("[data-mini-activity]").dataset.miniActivity;
+      const questionIndex = Number(question.dataset.questionIndex);
+      const answer = activity === "bonus"
+        ? state.miniTests.bonusAnswer
+        : state.miniTests[`${activity}Answers`][questionIndex];
+
+      if (answer !== null && answer === Number(question.dataset.correctIndex)) {
+        score += 1;
+      }
+    });
+    return score;
+  }
+
+  function renderMiniActivities() {
+    const completedCount = miniTestActivities.filter((activity) =>
+      isMiniActivityComplete(activity),
+    ).length;
+    const score = getMiniTestScore();
+    const summary = `Mini-tests: ${completedCount}/3 complete · Score: ${score}/7`;
+
+    experience.querySelectorAll("[data-mini-summary]").forEach((item) => {
+      item.textContent = summary;
+    });
+
+    experience.querySelectorAll("[data-mini-question]").forEach((question) => {
+      const activity = question.closest("[data-mini-activity]").dataset.miniActivity;
+      const questionIndex = Number(question.dataset.questionIndex);
+      const answer = activity === "bonus"
+        ? state.miniTests.bonusAnswer
+        : state.miniTests[`${activity}Answers`][questionIndex];
+      const correctIndex = Number(question.dataset.correctIndex);
+      const answered = answer !== null;
+      const isCorrect = answered && answer === correctIndex;
+
+      question.querySelectorAll("[data-mini-answer]").forEach((button) => {
+        const choice = Number(button.dataset.choice);
+        button.disabled = answered;
+        button.setAttribute("aria-pressed", String(answered && choice === answer));
+        button.classList.toggle("is-correct", answered && choice === correctIndex);
+        button.classList.toggle("is-incorrect", answered && choice === answer && !isCorrect);
+      });
+
+      const feedback = question.querySelector("[data-mini-feedback]");
+      const explanation = question.querySelector("[data-mini-explanation]");
+      feedback.hidden = !answered;
+      explanation.hidden = !answered;
+      question.classList.toggle("is-answered", answered);
+      question.classList.toggle("is-correct", isCorrect);
+      if (answered) {
+        feedback.textContent = isCorrect ? "Correct!" : "Not quite this time.";
+      }
+    });
+
+    const pathChoice = state.miniTests.pathChoice;
+    const pathPanel = experience.querySelector('[data-mini-activity="path"]');
+    const pathFeedback = pathPanel.querySelector("[data-mini-path-feedback]");
+    pathPanel.querySelectorAll("[data-mini-path-option]").forEach((button) => {
+      const selected = pathChoice === Number(button.dataset.choice);
+      button.setAttribute("aria-pressed", String(selected));
+      button.classList.toggle("is-selected", selected);
+    });
+    pathFeedback.hidden = pathChoice === null;
+    if (pathChoice !== null) {
+      pathFeedback.textContent = pathPanel.querySelector(
+        `[data-mini-path-option][data-choice="${pathChoice}"]`,
+      ).dataset.response;
+    }
+    pathPanel.classList.toggle("is-complete", isMiniActivityComplete("path"));
+
+    const bonusAnswer = state.miniTests.bonusAnswer;
+    const bonusCorrect = bonusAnswer === Number(
+      experience.querySelector('[data-mini-activity="bonus"] [data-mini-question]').dataset.correctIndex,
+    );
+    experience.querySelector("[data-mini-bonus-status]").textContent =
+      bonusAnswer === null
+        ? "Bonus challenge not attempted · 0/1 bonus points"
+        : `Bonus challenge complete · ${bonusCorrect ? "1/1" : "0/1"} bonus points`;
+
+    experience.querySelectorAll('[data-mini-activity="know"], [data-mini-activity="logic"]').forEach((panel) => {
+      panel.classList.toggle("is-complete", isMiniActivityComplete(panel.dataset.miniActivity));
+    });
+    experience.querySelector('[data-mini-activity="bonus"]').classList.toggle(
+      "is-complete",
+      isMiniActivityComplete("bonus"),
+    );
+  }
+
   function renderAchievements() {
-    const badges = Array.from(experience.querySelectorAll("[data-achievement-grid] .achievement-badge"));
-    badges.forEach((badge, index) => {
-      const unlocked = state.completed[index];
+    const badges = [
+      ...experience.querySelectorAll("[data-achievement-grid] .achievement-badge"),
+      experience.querySelector("[data-mini-test-badge]"),
+    ];
+    const miniTestsComplete = areMiniTestsComplete();
+    const collectedCount = state.completed.filter(Boolean).length + Number(miniTestsComplete);
+    experience.querySelector("[data-badges-collected]").textContent = String(collectedCount);
+
+    badges.forEach((badge) => {
+      const unlocked = badge.hasAttribute("data-mini-test-badge")
+        ? miniTestsComplete
+        : state.completed[Number(badge.dataset.achievement)];
       const name = badge.querySelector("h3").textContent;
       const stateLabel = badge.querySelector(".achievement-state");
       badge.classList.toggle("is-unlocked", unlocked);
-      badge.setAttribute("aria-label", `${name}, ${unlocked ? "unlocked" : "locked"}`);
-      stateLabel.textContent = unlocked ? "UNLOCKED" : "LOCKED";
+      badge.setAttribute("aria-label", `${name}, ${unlocked ? "collected" : "not collected"}`);
+      stateLabel.textContent = unlocked ? "COLLECTED" : "NOT COLLECTED";
     });
 
     const finalBadges = experience.querySelector("[data-final-badges]");
@@ -370,20 +517,24 @@ timelineButtons.forEach((button) => {
       const completed = state.completed[level - 1];
       button.disabled = !completed && !canCompleteLevel(level);
       button.firstChild.nodeValue = completed
-        ? level === 7 ? "See your final reveal " : "Continue to the next discovery "
-        : "Complete discovery ";
+        ? state.completed.every(Boolean) ? "See final reveal " : "Next Level "
+        : "Complete Level ";
     });
 
     experience.querySelector("[data-interest-secret]").hidden =
       state.explored.interests.length !== listSizes.interests;
+    const afterFourFound = state.secrets.includes("after-four");
+    const afterFourAvailable = state.completed.filter(Boolean).length >= 4;
+    experience.querySelector("[data-after-four-secret]").hidden =
+      !afterFourAvailable && !afterFourFound;
     experience.querySelector('[data-secret-trigger="after-four"]').hidden =
-      state.completed.filter(Boolean).length < 4 ||
-      state.secrets.includes("after-four");
+      !afterFourAvailable || afterFourFound;
 
     experience.querySelectorAll("[data-secret-trigger]").forEach((button) => {
       const secret = button.dataset.secretTrigger;
       const found = state.secrets.includes(secret);
       button.disabled = found;
+      button.classList.toggle("is-found", found);
       experience.querySelectorAll(`[data-secret-message="${secret}"]`).forEach((message) => {
         message.hidden = !found;
       });
@@ -392,9 +543,13 @@ timelineButtons.forEach((button) => {
     experience.querySelectorAll("[data-secret-count]").forEach((item) => {
       item.textContent = `${state.secrets.length} / ${secretNames.length}`;
     });
+    experience.querySelectorAll("[data-secret-announcement-count]").forEach((item) => {
+      item.textContent = `${secretNames.length} Hidden Discoveries · ${state.secrets.length}/${secretNames.length} Found`;
+    });
 
     renderProgress();
     renderMap();
+    renderMiniActivities();
     renderAchievements();
   }
 
@@ -417,11 +572,11 @@ timelineButtons.forEach((button) => {
     }
   }
 
-  function startJourney() {
+  function startJourney(level = 1) {
     state.started = true;
     state.screen = "hub";
-    state.activeLevel = 1;
-    persistAndRender("Your first discovery is ready.");
+    state.activeLevel = level;
+    persistAndRender(`Level ${String(level).padStart(2, "0")}: ${levelNames[level - 1]} is ready.`);
     focusCurrentScreen();
   }
 
@@ -444,22 +599,28 @@ timelineButtons.forEach((button) => {
       return;
     }
 
-    if (!state.completed[level - 1]) {
-      state.completed[level - 1] = true;
-    }
+    const newlyCompleted = !state.completed[level - 1];
+    state.completed[level - 1] = true;
 
-    if (level === 7) {
+    if (state.completed.every(Boolean)) {
       state.screen = "final";
-      persistAndRender("All seven discoveries are complete. Aysu's world is unlocked.");
+      const badgeName = experience.querySelector(`[data-achievement="${level - 1}"] h3`).textContent;
+      persistAndRender(`All seven levels complete. Badge collected: ${badgeName}. Aysu's world is unlocked.`);
       focusCurrentScreen();
       return;
     }
 
-    state.activeLevel = level + 1;
+    let nextLevel = level % levelNames.length + 1;
+    while (state.completed[nextLevel - 1]) {
+      nextLevel = nextLevel % levelNames.length + 1;
+    }
+    state.activeLevel = nextLevel;
     persistAndRender(
-      `${levelNames[level - 1]} complete. Achievement unlocked: ${
-        experience.querySelector(`[data-achievement="${level - 1}"] h3`).textContent
-      }.`,
+      newlyCompleted
+        ? `${levelNames[level - 1]} complete. Badge collected: ${
+          experience.querySelector(`[data-achievement="${level - 1}"] h3`).textContent
+        }. Next up: ${levelNames[nextLevel - 1]}.`
+        : `Next up: ${levelNames[nextLevel - 1]}.`,
     );
     focusCurrentScreen();
   }
@@ -469,7 +630,7 @@ timelineButtons.forEach((button) => {
       return;
     }
     state.secrets.push(secret);
-    persistAndRender("A hidden discovery found. It is a small reward for looking closer.");
+    persistAndRender(`Hidden discovery ${state.secrets.length} of ${secretNames.length} found.`);
   }
 
   function resetJourney(message) {
@@ -486,10 +647,17 @@ timelineButtons.forEach((button) => {
     setStatus(loadNotice);
   }
 
-  experience.querySelector("[data-start-exploring]").addEventListener("click", startJourney);
+  experience.querySelector("[data-start-exploring]").addEventListener("click", () => {
+    startJourney();
+  });
   experience.querySelectorAll("[data-map-level]").forEach((button) => {
     button.addEventListener("click", () => {
-      selectLevel(Number(button.dataset.mapLevel));
+      const level = Number(button.dataset.mapLevel);
+      if (state.started) {
+        selectLevel(level);
+      } else {
+        startJourney(level);
+      }
     });
   });
   experience.querySelectorAll("[data-complete-level]").forEach((button) => {
@@ -562,6 +730,93 @@ timelineButtons.forEach((button) => {
       button.setAttribute("aria-expanded", String(!isExpanded));
       solution.hidden = isExpanded;
       button.textContent = isExpanded ? "Reveal one possible answer" : "Hide the answer";
+    });
+  });
+
+  experience.querySelectorAll("[data-challenge-option]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const challenge = button.closest(".skill-challenge");
+      const isCorrect = button.dataset.correct === "true";
+      challenge.querySelectorAll("[data-challenge-option]").forEach((option) => {
+        const selected = option === button;
+        option.setAttribute("aria-pressed", String(selected));
+        option.classList.toggle("is-correct", selected && isCorrect);
+        option.classList.toggle("is-incorrect", selected && !isCorrect);
+      });
+
+      const feedback = challenge.querySelector("[data-challenge-feedback]");
+      feedback.textContent = isCorrect
+        ? "Correct. Well reasoned."
+        : "Not quite. Try another answer, or reveal one possible answer below.";
+      feedback.hidden = false;
+      feedback.classList.toggle("is-incorrect", !isCorrect);
+    });
+  });
+
+  experience.querySelectorAll("[data-mini-answer]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const question = button.closest("[data-mini-question]");
+      const activity = question.closest("[data-mini-activity]").dataset.miniActivity;
+      const questionIndex = Number(question.dataset.questionIndex);
+      const choice = Number(button.dataset.choice);
+      const wasActivityComplete = isMiniActivityComplete(activity);
+      const wasAllMiniTestsComplete = areMiniTestsComplete();
+
+      if (activity === "bonus") {
+        if (state.miniTests.bonusAnswer !== null) {
+          return;
+        }
+        state.miniTests.bonusAnswer = choice;
+      } else {
+        const answers = state.miniTests[`${activity}Answers`];
+        if (answers[questionIndex] !== null) {
+          return;
+        }
+        answers[questionIndex] = choice;
+      }
+
+      const activityPanel = button.closest(".mini-activity-panel");
+      const activityComplete = isMiniActivityComplete(activity);
+      const miniTestsComplete = areMiniTestsComplete();
+      const isCorrect = choice === Number(question.dataset.correctIndex);
+      const message = !wasAllMiniTestsComplete && miniTestsComplete
+        ? "All three mini-tests complete. Badge collected: Curiosity in Action."
+        : "";
+
+      persistAndRender(message);
+      if (!wasActivityComplete && activityComplete) {
+        celebrateChallenge(activityPanel);
+      }
+      if (activity === "bonus" && isCorrect) {
+        setStatus("Bonus challenge solved. One bonus point added to your score.");
+      }
+    });
+  });
+
+  experience.querySelectorAll("[data-mini-hint]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const hint = button.closest("[data-mini-question]").querySelector("[data-mini-hint-content]");
+      const expanded = button.getAttribute("aria-expanded") !== "true";
+      button.setAttribute("aria-expanded", String(expanded));
+      button.textContent = expanded ? "Hide hint" : "Reveal a hint";
+      hint.hidden = !expanded;
+    });
+  });
+
+  experience.querySelectorAll("[data-mini-path-option]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const wasComplete = isMiniActivityComplete("path");
+      const wasAllMiniTestsComplete = areMiniTestsComplete();
+      state.miniTests.pathChoice = Number(button.dataset.choice);
+      const miniTestsComplete = areMiniTestsComplete();
+      const message = !wasAllMiniTestsComplete && miniTestsComplete
+        ? "All three mini-tests complete. Badge collected: Curiosity in Action."
+        : "";
+
+      persistAndRender(message);
+      if (!wasComplete) {
+        celebrateChallenge(button.closest(".mini-activity-panel"));
+      }
     });
   });
 

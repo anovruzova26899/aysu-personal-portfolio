@@ -50,31 +50,50 @@
           <span aria-hidden="true">01 — 07</span>
         </div>
         <div class="journey-map" data-journey-map>
-          <svg class="journey-map-art" viewBox="0 0 920 220" role="img" aria-labelledby="welcome-map-title welcome-map-description">
+          <svg class="journey-map-art" viewBox="0 0 1000 1000" preserveAspectRatio="none" role="img" aria-labelledby="welcome-map-title welcome-map-description">
             <title id="welcome-map-title">A seven-point journey map</title>
-            <desc id="welcome-map-description">A winding line connects seven undiscovered points.</desc>
-            <path d="M 42 160 C 105 160 110 64 180 72 S 255 168 320 153 S 390 54 460 62 S 535 169 600 154 S 675 62 740 70 S 815 164 878 158"></path>
+            <desc id="welcome-map-description">A winding path connects seven numbered locations. Select a location to open its story.</desc>
+            <path class="journey-map-contour" d="M 35 530 C 130 480 185 545 275 500 S 430 470 505 520 S 665 555 735 490 S 880 460 970 510"></path>
+            <path class="journey-map-contour" d="M 75 555 C 150 520 205 575 285 530 S 430 500 500 550 S 660 585 735 520 S 875 490 950 540"></path>
+            <path class="journey-route journey-route-desktop-under" d="M 80 720 C 160 720 160 300 230 300 S 300 720 370 720 S 440 300 510 300 S 580 720 650 720 S 720 300 790 300 S 860 720 930 720"></path>
+            <path class="journey-route journey-route-desktop" d="M 80 720 C 160 720 160 300 230 300 S 300 720 370 720 S 440 300 510 300 S 580 720 650 720 S 720 300 790 300 S 860 720 930 720"></path>
+            <path class="journey-route journey-route-mobile-under" d="M 270 80 C 520 80 730 130 730 220 S 520 360 270 360 S 520 500 730 500 S 520 640 270 640 S 520 780 730 780 S 520 920 270 920"></path>
+            <path class="journey-route journey-route-mobile" d="M 270 80 C 520 80 730 130 730 220 S 520 360 270 360 S 520 500 730 500 S 520 640 270 640 S 520 780 730 780 S 520 920 270 920"></path>
+            <text class="journey-map-symbol" x="420" y="505" aria-hidden="true">π</text>
+            <text class="journey-map-symbol" x="600" y="865" aria-hidden="true">∑</text>
+            <text class="journey-map-symbol" x="885" y="500" aria-hidden="true">✦</text>
           </svg>
           <nav aria-label="Seven discoveries preview">
             <ol class="journey-map-list">
-              <li style="--node-x: 4.6%; --node-y: 73%"><button class="journey-node" type="button" data-map-level="1" disabled aria-label="Level 1: Education"><span>01</span></button></li>
-              <li style="--node-x: 19.6%; --node-y: 33%"><button class="journey-node" type="button" data-map-level="2" disabled aria-label="Level 2: A Little Context"><span>02</span></button></li>
-              <li style="--node-x: 34.8%; --node-y: 69.5%"><button class="journey-node" type="button" data-map-level="3" disabled aria-label="Level 3: Academic Interests"><span>03</span></button></li>
-              <li style="--node-x: 50%; --node-y: 28%"><button class="journey-node" type="button" data-map-level="4" disabled aria-label="Level 4: Skills"><span>04</span></button></li>
-              <li style="--node-x: 65.2%; --node-y: 70%"><button class="journey-node" type="button" data-map-level="5" disabled aria-label="Level 5: Outside the Classroom"><span>05</span></button></li>
-              <li style="--node-x: 80.4%; --node-y: 32%"><button class="journey-node" type="button" data-map-level="6" disabled aria-label="Level 6: My Past"><span>06</span></button></li>
-              <li style="--node-x: 95.4%; --node-y: 72%"><button class="journey-node" type="button" data-map-level="7" disabled aria-label="Level 7: My Now and Next"><span>07</span></button></li>
+              <li style="--node-x: 8%; --node-y: 72%; --node-mobile-x: 27%; --node-mobile-y: 8%"><button class="journey-node" type="button" data-map-level="1" aria-label="Level 1: Education"><span class="journey-node-medallion"><span class="journey-node-icon" aria-hidden="true">∑</span><span class="journey-node-number" data-map-number aria-hidden="true">01</span><span class="journey-node-check" aria-hidden="true">✓</span></span><span class="journey-node-label">Education</span></button></li>
+              <li style="--node-x: 23%; --node-y: 30%; --node-mobile-x: 73%; --node-mobile-y: 22%"><button class="journey-node" type="button" data-map-level="2" aria-label="Level 2: A Little Context"><span class="journey-node-medallion"><span class="journey-node-icon" aria-hidden="true">“</span><span class="journey-node-number" data-map-number aria-hidden="true">02</span><span class="journey-node-check" aria-hidden="true">✓</span></span><span class="journey-node-label">A Little Context</span></button></li>
+              <li style="--node-x: 37%; --node-y: 72%; --node-mobile-x: 27%; --node-mobile-y: 36%"><button class="journey-node" type="button" data-map-level="3" aria-label="Level 3: Academic Interests"><span class="journey-node-medallion"><span class="journey-node-icon" aria-hidden="true">◇</span><span class="journey-node-number" data-map-number aria-hidden="true">03</span><span class="journey-node-check" aria-hidden="true">✓</span></span><span class="journey-node-label">Academic Interests</span></button></li>
+              <li style="--node-x: 51%; --node-y: 30%; --node-mobile-x: 73%; --node-mobile-y: 50%"><button class="journey-node" type="button" data-map-level="4" aria-label="Level 4: Skills"><span class="journey-node-medallion"><span class="journey-node-icon" aria-hidden="true">⌘</span><span class="journey-node-number" data-map-number aria-hidden="true">04</span><span class="journey-node-check" aria-hidden="true">✓</span></span><span class="journey-node-label">Skills</span></button></li>
+              <li style="--node-x: 65%; --node-y: 72%; --node-mobile-x: 27%; --node-mobile-y: 64%"><button class="journey-node" type="button" data-map-level="5" aria-label="Level 5: Outside the Classroom"><span class="journey-node-medallion"><span class="journey-node-icon" aria-hidden="true">♫</span><span class="journey-node-number" data-map-number aria-hidden="true">05</span><span class="journey-node-check" aria-hidden="true">✓</span></span><span class="journey-node-label">Outside the Classroom</span></button></li>
+              <li style="--node-x: 79%; --node-y: 30%; --node-mobile-x: 73%; --node-mobile-y: 78%"><button class="journey-node" type="button" data-map-level="6" aria-label="Level 6: My Past"><span class="journey-node-medallion"><span class="journey-node-icon" aria-hidden="true">π</span><span class="journey-node-number" data-map-number aria-hidden="true">06</span><span class="journey-node-check" aria-hidden="true">✓</span></span><span class="journey-node-label">My Past</span></button></li>
+              <li style="--node-x: 93%; --node-y: 72%; --node-mobile-x: 27%; --node-mobile-y: 92%"><button class="journey-node" type="button" data-map-level="7" aria-label="Level 7: My Now and Next"><span class="journey-node-medallion"><span class="journey-node-icon" aria-hidden="true">↗</span><span class="journey-node-number" data-map-number aria-hidden="true">07</span><span class="journey-node-check" aria-hidden="true">✓</span></span><span class="journey-node-label">My Now and Next</span></button></li>
             </ol>
           </nav>
           <button class="map-secret" type="button" data-secret-trigger="map" aria-label="Investigate the quiet mathematical symbol">∴</button>
-          <p class="secret-note" data-secret-message="map" hidden>A small mark for the connections curiosity can uncover.</p>
+          <p class="secret-note secret-motto" data-secret-message="map" hidden>Progress over perfection.</p>
         </div>
-        <div class="experience-progress-summary" aria-label="Journey progress">
-          <span><strong data-progress-completed>0</strong> / 7 discoveries</span>
-          <span><strong data-progress-remaining>7</strong> remaining</span>
+        <aside class="hidden-mottos-announcement" aria-label="Hidden mottos">
+          <span class="hidden-mottos-sparkle" aria-hidden="true">✦</span>
+          <div class="hidden-mottos-copy">
+            <p class="hidden-mottos-title">A Little Secret Awaits</p>
+            <p>3 hidden mottos are waiting to be discovered. Look closely, explore the world, and discover the thoughts behind the journey.</p>
+            <p class="hidden-mottos-counter" data-secret-announcement-count aria-live="polite">3 Hidden Discoveries · 0/3 Found</p>
+          </div>
+        </aside>
+      </div>
+      <div class="journey-progress-panel" aria-label="Journey progress">
+        <div class="experience-progress-summary">
+          <span><strong data-progress-completed>0</strong> / 7 levels completed</span>
+          <span><strong data-progress-remaining>7</strong> levels remaining</span>
+          <span class="secret-progress"><strong data-secret-count aria-live="polite">0 / 3</strong> hidden discoveries</span>
           <span><strong data-progress-percent>0.00%</strong></span>
         </div>
-        <div class="experience-progress-track" role="progressbar" aria-label="Journey completion" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" data-progress-meter>
+        <div class="experience-progress-track" role="progressbar" aria-label="Level completion progress" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" data-progress-meter>
           <span data-progress-fill></span>
         </div>
       </div>
@@ -100,34 +119,51 @@
             <button class="experience-reset-link" type="button" data-open-reset>Reset journey</button>
           </div>
         </div>
-        <div class="experience-progress-summary" aria-label="Journey progress">
-          <span><strong data-progress-completed>0</strong> / 7 discoveries completed</span>
-          <span><strong data-progress-remaining>7</strong> remaining</span>
-          <span><strong data-progress-percent>0.00%</strong></span>
-        </div>
-        <div class="experience-progress-track" role="progressbar" aria-label="Journey completion" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" data-progress-meter>
-          <span data-progress-fill></span>
+        <div class="journey-progress-panel" aria-label="Journey progress">
+          <div class="experience-progress-summary">
+            <span><strong data-progress-completed>0</strong> / 7 levels completed</span>
+            <span><strong data-progress-remaining>7</strong> levels remaining</span>
+            <span class="secret-progress"><strong data-secret-count aria-live="polite">0 / 3</strong> hidden discoveries</span>
+            <span><strong data-progress-percent>0.00%</strong></span>
+          </div>
+          <div class="experience-progress-track" role="progressbar" aria-label="Level completion progress" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" data-progress-meter>
+            <span data-progress-fill></span>
+          </div>
         </div>
         <div class="journey-map journey-map-live" data-journey-map>
-          <svg class="journey-map-art" viewBox="0 0 920 220" aria-hidden="true" focusable="false">
-            <path d="M 42 160 C 105 160 110 64 180 72 S 255 168 320 153 S 390 54 460 62 S 535 169 600 154 S 675 62 740 70 S 815 164 878 158"></path>
+          <svg class="journey-map-art" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path class="journey-map-contour" d="M 35 530 C 130 480 185 545 275 500 S 430 470 505 520 S 665 555 735 490 S 880 460 970 510"></path>
+            <path class="journey-map-contour" d="M 75 555 C 150 520 205 575 285 530 S 430 500 500 550 S 660 585 735 520 S 875 490 950 540"></path>
+            <path class="journey-route journey-route-desktop-under" d="M 80 720 C 160 720 160 300 230 300 S 300 720 370 720 S 440 300 510 300 S 580 720 650 720 S 720 300 790 300 S 860 720 930 720"></path>
+            <path class="journey-route journey-route-desktop" d="M 80 720 C 160 720 160 300 230 300 S 300 720 370 720 S 440 300 510 300 S 580 720 650 720 S 720 300 790 300 S 860 720 930 720"></path>
+            <path class="journey-route journey-route-mobile-under" d="M 270 80 C 520 80 730 130 730 220 S 520 360 270 360 S 520 500 730 500 S 520 640 270 640 S 520 780 730 780 S 520 920 270 920"></path>
+            <path class="journey-route journey-route-mobile" d="M 270 80 C 520 80 730 130 730 220 S 520 360 270 360 S 520 500 730 500 S 520 640 270 640 S 520 780 730 780 S 520 920 270 920"></path>
+            <text class="journey-map-symbol" x="420" y="505" aria-hidden="true">π</text>
+            <text class="journey-map-symbol" x="600" y="865" aria-hidden="true">∑</text>
+            <text class="journey-map-symbol" x="885" y="500" aria-hidden="true">✦</text>
           </svg>
           <nav aria-label="Seven discoveries">
             <ol class="journey-map-list">
-              <li style="--node-x: 4.6%; --node-y: 73%"><button class="journey-node" type="button" data-map-level="1" aria-label="Level 1: Education"><span>01</span></button></li>
-              <li style="--node-x: 19.6%; --node-y: 33%"><button class="journey-node" type="button" data-map-level="2" aria-label="Level 2: A Little Context"><span>02</span></button></li>
-              <li style="--node-x: 34.8%; --node-y: 69.5%"><button class="journey-node" type="button" data-map-level="3" aria-label="Level 3: Academic Interests"><span>03</span></button></li>
-              <li style="--node-x: 50%; --node-y: 28%"><button class="journey-node" type="button" data-map-level="4" aria-label="Level 4: Skills"><span>04</span></button></li>
-              <li style="--node-x: 65.2%; --node-y: 70%"><button class="journey-node" type="button" data-map-level="5" aria-label="Level 5: Outside the Classroom"><span>05</span></button></li>
-              <li style="--node-x: 80.4%; --node-y: 32%"><button class="journey-node" type="button" data-map-level="6" aria-label="Level 6: My Past"><span>06</span></button></li>
-              <li style="--node-x: 95.4%; --node-y: 72%"><button class="journey-node" type="button" data-map-level="7" aria-label="Level 7: My Now and Next"><span>07</span></button></li>
+              <li style="--node-x: 8%; --node-y: 72%; --node-mobile-x: 27%; --node-mobile-y: 8%"><button class="journey-node" type="button" data-map-level="1" aria-label="Level 1: Education"><span class="journey-node-medallion"><span class="journey-node-icon" aria-hidden="true">∑</span><span class="journey-node-number" data-map-number aria-hidden="true">01</span><span class="journey-node-check" aria-hidden="true">✓</span></span><span class="journey-node-label">Education</span></button></li>
+              <li style="--node-x: 23%; --node-y: 30%; --node-mobile-x: 73%; --node-mobile-y: 22%"><button class="journey-node" type="button" data-map-level="2" aria-label="Level 2: A Little Context"><span class="journey-node-medallion"><span class="journey-node-icon" aria-hidden="true">“</span><span class="journey-node-number" data-map-number aria-hidden="true">02</span><span class="journey-node-check" aria-hidden="true">✓</span></span><span class="journey-node-label">A Little Context</span></button></li>
+              <li style="--node-x: 37%; --node-y: 72%; --node-mobile-x: 27%; --node-mobile-y: 36%"><button class="journey-node" type="button" data-map-level="3" aria-label="Level 3: Academic Interests"><span class="journey-node-medallion"><span class="journey-node-icon" aria-hidden="true">◇</span><span class="journey-node-number" data-map-number aria-hidden="true">03</span><span class="journey-node-check" aria-hidden="true">✓</span></span><span class="journey-node-label">Academic Interests</span></button></li>
+              <li style="--node-x: 51%; --node-y: 30%; --node-mobile-x: 73%; --node-mobile-y: 50%"><button class="journey-node" type="button" data-map-level="4" aria-label="Level 4: Skills"><span class="journey-node-medallion"><span class="journey-node-icon" aria-hidden="true">⌘</span><span class="journey-node-number" data-map-number aria-hidden="true">04</span><span class="journey-node-check" aria-hidden="true">✓</span></span><span class="journey-node-label">Skills</span></button></li>
+              <li style="--node-x: 65%; --node-y: 72%; --node-mobile-x: 27%; --node-mobile-y: 64%"><button class="journey-node" type="button" data-map-level="5" aria-label="Level 5: Outside the Classroom"><span class="journey-node-medallion"><span class="journey-node-icon" aria-hidden="true">♫</span><span class="journey-node-number" data-map-number aria-hidden="true">05</span><span class="journey-node-check" aria-hidden="true">✓</span></span><span class="journey-node-label">Outside the Classroom</span></button></li>
+              <li style="--node-x: 79%; --node-y: 30%; --node-mobile-x: 73%; --node-mobile-y: 78%"><button class="journey-node" type="button" data-map-level="6" aria-label="Level 6: My Past"><span class="journey-node-medallion"><span class="journey-node-icon" aria-hidden="true">π</span><span class="journey-node-number" data-map-number aria-hidden="true">06</span><span class="journey-node-check" aria-hidden="true">✓</span></span><span class="journey-node-label">My Past</span></button></li>
+              <li style="--node-x: 93%; --node-y: 72%; --node-mobile-x: 27%; --node-mobile-y: 92%"><button class="journey-node" type="button" data-map-level="7" aria-label="Level 7: My Now and Next"><span class="journey-node-medallion"><span class="journey-node-icon" aria-hidden="true">↗</span><span class="journey-node-number" data-map-number aria-hidden="true">07</span><span class="journey-node-check" aria-hidden="true">✓</span></span><span class="journey-node-label">My Now and Next</span></button></li>
             </ol>
           </nav>
           <button class="map-secret" type="button" data-secret-trigger="map" aria-label="Investigate the quiet mathematical symbol">∴</button>
-          <p class="secret-note" data-secret-message="map" hidden>A small mark for the connections curiosity can uncover.</p>
+          <p class="secret-note secret-motto" data-secret-message="map" hidden>Progress over perfection.</p>
         </div>
-        <button class="map-secret map-secret-late" type="button" data-secret-trigger="after-four" hidden aria-label="Look closer at the journey">✦</button>
-        <p class="secret-note" data-secret-message="after-four" hidden>You found the quiet point: there is always more to notice.</p>
+        <aside class="hidden-mottos-announcement" aria-label="Hidden mottos">
+          <span class="hidden-mottos-sparkle" aria-hidden="true">✦</span>
+          <div class="hidden-mottos-copy">
+            <p class="hidden-mottos-title">A Little Secret Awaits</p>
+            <p>3 hidden mottos are waiting to be discovered. Look closely, explore the world, and discover the thoughts behind the journey.</p>
+            <p class="hidden-mottos-counter" data-secret-announcement-count aria-live="polite">3 Hidden Discoveries · 0/3 Found</p>
+          </div>
+        </aside>
       </section>
 
       <div class="experience-levels page-wrap">
@@ -161,7 +197,7 @@
           </div>
           <div class="level-continue">
             <p>Explore the education timeline to complete this discovery.</p>
-            <button class="experience-button experience-button-primary" type="button" data-complete-level="1" disabled>Complete discovery <span aria-hidden="true">→</span></button>
+            <button class="experience-button experience-button-primary" type="button" data-complete-level="1" disabled>Complete Level <span aria-hidden="true">→</span></button>
           </div>
         </section>
 
@@ -182,9 +218,49 @@
               <p>Choose a chapter on the left to discover the story.</p>
             </div>
           </div>
+          <section class="mini-activity-panel" data-mini-activity="know" aria-labelledby="mini-know-title">
+            <header class="mini-activity-heading">
+              <p class="card-eyebrow">MINI-TEST / 01</p>
+              <h3 id="mini-know-title">How Well Do You Know Aysu?</h3>
+              <p>Three quick questions about my story and studies.</p>
+            </header>
+            <p class="mini-activity-summary" data-mini-summary aria-live="polite">Mini-tests: 0/3 complete · Score: 0/7</p>
+            <div class="mini-question-list">
+              <article class="mini-question" data-mini-question data-question-index="0" data-correct-index="0">
+                <div class="mini-question-heading"><span>01</span><h4>What is Aysu studying at ADA University?</h4></div>
+                <div class="mini-answer-options" role="group" aria-label="Answers to question one">
+                  <button class="mini-answer" type="button" data-mini-answer data-choice="0">Mathematics</button>
+                  <button class="mini-answer" type="button" data-mini-answer data-choice="1">Economics</button>
+                  <button class="mini-answer" type="button" data-mini-answer data-choice="2">Architecture</button>
+                </div>
+                <p class="mini-feedback" data-mini-feedback aria-live="polite" hidden></p>
+                <p class="mini-explanation" data-mini-explanation hidden>Mathematics is Aysu's current field of study at ADA University.</p>
+              </article>
+              <article class="mini-question" data-mini-question data-question-index="1" data-correct-index="1">
+                <div class="mini-question-heading"><span>02</span><h4>What has fascinated Aysu since childhood?</h4></div>
+                <div class="mini-answer-options" role="group" aria-label="Answers to question two">
+                  <button class="mini-answer" type="button" data-mini-answer data-choice="0">Collecting rare stamps</button>
+                  <button class="mini-answer" type="button" data-mini-answer data-choice="1">Numbers, patterns, and the logic behind problems</button>
+                  <button class="mini-answer" type="button" data-mini-answer data-choice="2">Learning to play the piano</button>
+                </div>
+                <p class="mini-feedback" data-mini-feedback aria-live="polite" hidden></p>
+                <p class="mini-explanation" data-mini-explanation hidden>Aysu's story describes a long-standing fascination with numbers, patterns, and problem-solving.</p>
+              </article>
+              <article class="mini-question" data-mini-question data-question-index="2" data-correct-index="2">
+                <div class="mini-question-heading"><span>03</span><h4>Which values does Aysu say are important to her?</h4></div>
+                <div class="mini-answer-options" role="group" aria-label="Answers to question three">
+                  <button class="mini-answer" type="button" data-mini-answer data-choice="0">Fame, competition, and recognition</button>
+                  <button class="mini-answer" type="button" data-mini-answer data-choice="1">Luck, speed, and shortcuts</button>
+                  <button class="mini-answer" type="button" data-mini-answer data-choice="2">Learning, patience, and personal growth</button>
+                </div>
+                <p class="mini-feedback" data-mini-feedback aria-live="polite" hidden></p>
+                <p class="mini-explanation" data-mini-explanation hidden>In “What Matters to Me,” Aysu says she values learning, patience, and personal growth.</p>
+              </article>
+            </div>
+          </section>
           <div class="level-continue">
             <p>Reveal all three thoughts to complete this discovery.</p>
-            <button class="experience-button experience-button-primary" type="button" data-complete-level="2" disabled>Complete discovery <span aria-hidden="true">→</span></button>
+            <button class="experience-button experience-button-primary" type="button" data-complete-level="2" disabled>Complete Level <span aria-hidden="true">→</span></button>
           </div>
         </section>
 
@@ -210,11 +286,57 @@
           </div>
           <div class="interest-bonus" data-interest-secret hidden>
             <button class="secret-discovery-button" type="button" data-secret-trigger="interests" aria-label="Reveal a bonus discovery">A fourth point has appeared <span aria-hidden="true">✦</span></button>
-            <p class="secret-note" data-secret-message="interests" hidden>Patterns make room for unexpected connections.</p>
+            <p class="secret-note secret-motto" data-secret-message="interests" hidden>Small steps, big dreams.</p>
           </div>
+          <section class="mini-activity-panel" data-mini-activity="logic" aria-labelledby="mini-logic-title">
+            <header class="mini-activity-heading">
+              <p class="card-eyebrow">MINI-TEST / 02</p>
+              <h3 id="mini-logic-title">Think Outside the Box</h3>
+              <p>Three small puzzles. Take a moment, try a hint, and see where your reasoning leads.</p>
+            </header>
+            <p class="mini-activity-summary" data-mini-summary aria-live="polite">Mini-tests: 0/3 complete · Score: 0/7</p>
+            <div class="mini-question-list">
+              <article class="mini-question" data-mini-question data-question-index="0" data-correct-index="1">
+                <div class="mini-question-heading"><span>01</span><h4>What comes next? 3, 6, 12, 24, …</h4></div>
+                <button class="mini-hint-button" type="button" data-mini-hint aria-expanded="false">Reveal a hint</button>
+                <p class="mini-hint" data-mini-hint-content hidden>Look at how each number changes to become the next one.</p>
+                <div class="mini-answer-options" role="group" aria-label="Answers to puzzle one">
+                  <button class="mini-answer" type="button" data-mini-answer data-choice="0">36</button>
+                  <button class="mini-answer" type="button" data-mini-answer data-choice="1">48</button>
+                  <button class="mini-answer" type="button" data-mini-answer data-choice="2">42</button>
+                </div>
+                <p class="mini-feedback" data-mini-feedback aria-live="polite" hidden></p>
+                <p class="mini-explanation" data-mini-explanation hidden>Each term doubles: 3, 6, 12, 24, then 48.</p>
+              </article>
+              <article class="mini-question" data-mini-question data-question-index="1" data-correct-index="1">
+                <div class="mini-question-heading"><span>02</span><h4>Which number breaks the pattern: 4, 9, 16, 20, 25?</h4></div>
+                <button class="mini-hint-button" type="button" data-mini-hint aria-expanded="false">Reveal a hint</button>
+                <p class="mini-hint" data-mini-hint-content hidden>Think of numbers made by multiplying a whole number by itself.</p>
+                <div class="mini-answer-options" role="group" aria-label="Answers to puzzle two">
+                  <button class="mini-answer" type="button" data-mini-answer data-choice="0">16</button>
+                  <button class="mini-answer" type="button" data-mini-answer data-choice="1">20</button>
+                  <button class="mini-answer" type="button" data-mini-answer data-choice="2">25</button>
+                </div>
+                <p class="mini-feedback" data-mini-feedback aria-live="polite" hidden></p>
+                <p class="mini-explanation" data-mini-explanation hidden>4, 9, 16, and 25 are square numbers; 20 is not.</p>
+              </article>
+              <article class="mini-question" data-mini-question data-question-index="2" data-correct-index="0">
+                <div class="mini-question-heading"><span>03</span><h4>A two-digit number has digits that add to 9. Its tens digit is twice its ones digit. What is the number?</h4></div>
+                <button class="mini-hint-button" type="button" data-mini-hint aria-expanded="false">Reveal a hint</button>
+                <p class="mini-hint" data-mini-hint-content hidden>Think of the ones digit as one part; the tens digit is two equal parts.</p>
+                <div class="mini-answer-options" role="group" aria-label="Answers to puzzle three">
+                  <button class="mini-answer" type="button" data-mini-answer data-choice="0">63</button>
+                  <button class="mini-answer" type="button" data-mini-answer data-choice="1">36</button>
+                  <button class="mini-answer" type="button" data-mini-answer data-choice="2">45</button>
+                </div>
+                <p class="mini-feedback" data-mini-feedback aria-live="polite" hidden></p>
+                <p class="mini-explanation" data-mini-explanation hidden>The digits are 6 and 3: 6 is twice 3, and 6 + 3 = 9.</p>
+              </article>
+            </div>
+          </section>
           <div class="level-continue">
             <p>Explore all three paths to complete this discovery.</p>
-            <button class="experience-button experience-button-primary" type="button" data-complete-level="3" disabled>Complete discovery <span aria-hidden="true">→</span></button>
+            <button class="experience-button experience-button-primary" type="button" data-complete-level="3" disabled>Complete Level <span aria-hidden="true">→</span></button>
           </div>
         </section>
 
@@ -238,28 +360,28 @@
                 <h3>Mathematical Problem-Solving</h3>
                 <p class="skill-description">Solving problems through logical and analytical thinking.</p>
                 <p class="skill-example"><strong>Illustrative example</strong>Rearrange 2x + 3 = 11 by subtracting 3 and dividing by 2.</p>
-                <details class="skill-challenge"><summary>Try an optional mini challenge</summary><p>What value of x makes 2x + 3 = 11 true?</p><button class="challenge-answer" type="button" data-challenge-answer aria-expanded="false">Reveal one possible answer</button><p class="challenge-solution" hidden>x = 4: subtract 3 from both sides, then divide by 2.</p></details>
+                <details class="skill-challenge"><summary>Try an optional mini challenge</summary><p>What value of x makes 2x + 3 = 11 true?</p><div class="challenge-options" role="group" aria-label="Choose a value for x"><button class="challenge-option" type="button" data-challenge-option data-correct="false" aria-pressed="false">x = 3</button><button class="challenge-option" type="button" data-challenge-option data-correct="true" aria-pressed="false">x = 4</button><button class="challenge-option" type="button" data-challenge-option data-correct="false" aria-pressed="false">x = 7</button></div><p class="challenge-feedback" data-challenge-feedback aria-live="polite" hidden></p><button class="challenge-answer" type="button" data-challenge-answer aria-expanded="false">Reveal one possible answer</button><p class="challenge-solution" hidden>x = 4: subtract 3 from both sides, then divide by 2.</p></details>
               </article>
               <article class="skill-panel" data-skill-panel="1" hidden>
                 <p class="card-eyebrow">SKILL 02 / MICROSOFT EXCEL</p>
                 <h3>Microsoft Excel</h3>
                 <p class="skill-description">Using formulas, functions, and spreadsheets.</p>
                 <p class="skill-example"><strong>Illustrative example</strong>Use a SUM formula to total a short list of values.</p>
-                <details class="skill-challenge"><summary>Try an optional mini challenge</summary><p>Which spreadsheet function adds values together?</p><button class="challenge-answer" type="button" data-challenge-answer aria-expanded="false">Reveal one possible answer</button><p class="challenge-solution" hidden>SUM adds the values in the selected cells.</p></details>
+                <details class="skill-challenge"><summary>Try an optional mini challenge</summary><p>Which spreadsheet function adds values together?</p><div class="challenge-options" role="group" aria-label="Choose a spreadsheet function"><button class="challenge-option" type="button" data-challenge-option data-correct="true" aria-pressed="false">SUM</button><button class="challenge-option" type="button" data-challenge-option data-correct="false" aria-pressed="false">SORT</button><button class="challenge-option" type="button" data-challenge-option data-correct="false" aria-pressed="false">AVERAGE</button></div><p class="challenge-feedback" data-challenge-feedback aria-live="polite" hidden></p><button class="challenge-answer" type="button" data-challenge-answer aria-expanded="false">Reveal one possible answer</button><p class="challenge-solution" hidden>SUM adds the values in the selected cells.</p></details>
               </article>
               <article class="skill-panel" data-skill-panel="2" hidden>
                 <p class="card-eyebrow">SKILL 03 / PYTHON (BASIC)</p>
                 <h3>Python (Basic)</h3>
                 <p class="skill-description">Writing simple code and learning programming fundamentals.</p>
                 <p class="skill-example"><strong>Illustrative example</strong>Write a short loop that adds values in a list.</p>
-                <details class="skill-challenge"><summary>Try an optional mini challenge</summary><p>Which keyword begins a Python loop over items in a list?</p><button class="challenge-answer" type="button" data-challenge-answer aria-expanded="false">Reveal one possible answer</button><p class="challenge-solution" hidden>The <code>for</code> keyword begins a loop over items.</p></details>
+                <details class="skill-challenge"><summary>Try an optional mini challenge</summary><p>Which keyword begins a Python loop over items in a list?</p><div class="challenge-options" role="group" aria-label="Choose a Python keyword"><button class="challenge-option" type="button" data-challenge-option data-correct="true" aria-pressed="false">for</button><button class="challenge-option" type="button" data-challenge-option data-correct="false" aria-pressed="false">if</button><button class="challenge-option" type="button" data-challenge-option data-correct="false" aria-pressed="false">def</button></div><p class="challenge-feedback" data-challenge-feedback aria-live="polite" hidden></p><button class="challenge-answer" type="button" data-challenge-answer aria-expanded="false">Reveal one possible answer</button><p class="challenge-solution" hidden>The <code>for</code> keyword begins a loop over items.</p></details>
               </article>
               <article class="skill-panel" data-skill-panel="3" hidden>
                 <p class="card-eyebrow">SKILL 04 / CRITICAL THINKING</p>
                 <h3>Critical Thinking</h3>
                 <p class="skill-description">Analyzing information and considering different approaches.</p>
                 <p class="skill-example"><strong>Illustrative example</strong>Compare two solution methods and check the assumptions each one uses.</p>
-                <details class="skill-challenge"><summary>Try an optional mini challenge</summary><p>If two methods give different answers, what is a useful first step?</p><button class="challenge-answer" type="button" data-challenge-answer aria-expanded="false">Reveal one possible answer</button><p class="challenge-solution" hidden>Recheck the assumptions and calculations in both methods.</p></details>
+                <details class="skill-challenge"><summary>Try an optional mini challenge</summary><p>If two methods give different answers, what is a useful first step?</p><div class="challenge-options" role="group" aria-label="Choose a first step"><button class="challenge-option" type="button" data-challenge-option data-correct="true" aria-pressed="false">Recheck both methods</button><button class="challenge-option" type="button" data-challenge-option data-correct="false" aria-pressed="false">Choose the shorter method</button><button class="challenge-option" type="button" data-challenge-option data-correct="false" aria-pressed="false">Ignore the difference</button></div><p class="challenge-feedback" data-challenge-feedback aria-live="polite" hidden></p><button class="challenge-answer" type="button" data-challenge-answer aria-expanded="false">Reveal one possible answer</button><p class="challenge-solution" hidden>Recheck the assumptions and calculations in both methods.</p></details>
               </article>
             </div>
           </div>
@@ -269,7 +391,7 @@
           </p>
           <div class="level-continue">
             <p>Open each of the four skill labs to complete this discovery.</p>
-            <button class="experience-button experience-button-primary" type="button" data-complete-level="4" disabled>Complete discovery <span aria-hidden="true">→</span></button>
+            <button class="experience-button experience-button-primary" type="button" data-complete-level="4" disabled>Complete Level <span aria-hidden="true">→</span></button>
           </div>
         </section>
 
@@ -292,7 +414,7 @@
           </div>
           <div class="level-continue">
             <p>Open all three frames to complete this discovery.</p>
-            <button class="experience-button experience-button-primary" type="button" data-complete-level="5" disabled>Complete discovery <span aria-hidden="true">→</span></button>
+            <button class="experience-button experience-button-primary" type="button" data-complete-level="5" disabled>Complete Level <span aria-hidden="true">→</span></button>
           </div>
         </section>
 
@@ -329,7 +451,7 @@
           </section>
           <div class="level-continue">
             <p>Explore both timeline points to complete this discovery.</p>
-            <button class="experience-button experience-button-primary" type="button" data-complete-level="6" disabled>Complete discovery <span aria-hidden="true">→</span></button>
+            <button class="experience-button experience-button-primary" type="button" data-complete-level="6" disabled>Complete Level <span aria-hidden="true">→</span></button>
           </div>
         </section>
 
@@ -366,38 +488,82 @@
               <div class="pathway-reveal" data-path-reveal="next" aria-live="polite"><p>Choose a point to reveal where I hope to go.</p></div>
             </section>
           </div>
+          <section class="mini-activity-panel mini-path-activity" data-mini-activity="path" aria-labelledby="mini-path-title">
+            <header class="mini-activity-heading">
+              <p class="card-eyebrow">MINI-TEST / 03</p>
+              <h3 id="mini-path-title">Choose Your Path</h3>
+              <p>Pick a direction for a curious afternoon. You can change your choice to explore another response.</p>
+            </header>
+            <p class="mini-activity-summary" data-mini-summary aria-live="polite">Mini-tests: 0/3 complete · Score: 0/7</p>
+            <div class="mini-path-options" role="group" aria-label="Choose a direction for the afternoon">
+              <button class="mini-path-option" type="button" data-mini-path-option data-choice="0" data-response="Aysu hopes to pursue a master's degree in Data Analytics. This path turns curiosity into a search for useful insights." aria-pressed="false"><span>01</span>Follow a trail of data <span aria-hidden="true">↗</span></button>
+              <button class="mini-path-option" type="button" data-mini-path-option data-choice="1" data-response="Aysu currently works as a mathematics tutor. Sharing an idea can help someone else see a new pattern." aria-pressed="false"><span>02</span>Share a math idea as a tutor <span aria-hidden="true">↗</span></button>
+              <button class="mini-path-option" type="button" data-mini-path-option data-choice="2" data-response="Aysu hopes to keep exploring IT and technology. This path leads toward new tools and possibilities." aria-pressed="false"><span>03</span>Explore a new technology <span aria-hidden="true">↗</span></button>
+            </div>
+            <p class="mini-path-feedback" data-mini-path-feedback aria-live="polite" hidden></p>
+          </section>
+          <section class="mini-activity-panel bonus-challenge-panel" data-mini-activity="bonus" aria-labelledby="mini-bonus-title">
+            <header class="mini-activity-heading">
+              <p class="card-eyebrow">A LITTLE EXTRA</p>
+              <h3 id="mini-bonus-title">Bonus Challenge</h3>
+              <p>One last pattern for an extra point. This challenge is optional.</p>
+            </header>
+            <p class="mini-activity-summary" data-mini-summary aria-live="polite">Mini-tests: 0/3 complete · Score: 0/7</p>
+            <article class="mini-question mini-bonus-question" data-mini-question data-question-index="0" data-correct-index="2">
+              <div class="mini-question-heading"><span>✦</span><h4>Complete the pattern: 1, 1, 2, 3, 5, …</h4></div>
+              <button class="mini-hint-button" type="button" data-mini-hint aria-expanded="false">Reveal a hint</button>
+              <p class="mini-hint" data-mini-hint-content hidden>Each number is the sum of the two numbers before it.</p>
+              <div class="mini-answer-options" role="group" aria-label="Answers to the bonus challenge">
+                <button class="mini-answer" type="button" data-mini-answer data-choice="0">7</button>
+                <button class="mini-answer" type="button" data-mini-answer data-choice="1">9</button>
+                <button class="mini-answer" type="button" data-mini-answer data-choice="2">8</button>
+              </div>
+              <p class="mini-feedback" data-mini-feedback aria-live="polite" hidden></p>
+              <p class="mini-explanation" data-mini-explanation hidden>5 + 3 = 8, so the next number is 8.</p>
+            </article>
+            <p class="bonus-challenge-status" data-mini-bonus-status aria-live="polite">Bonus challenge not attempted · 0/1 bonus points</p>
+          </section>
           <div class="level-continue">
             <p>Explore all present and future points to complete this final discovery.</p>
-            <button class="experience-button experience-button-primary" type="button" data-complete-level="7" disabled>Complete discovery <span aria-hidden="true">→</span></button>
+            <button class="experience-button experience-button-primary" type="button" data-complete-level="7" disabled>Complete Level <span aria-hidden="true">→</span></button>
           </div>
         </section>
 
         <section class="achievement-collection" id="achievement-collection" aria-labelledby="achievement-title">
           <div class="achievement-heading">
+            <p class="level-overline">BADGE COLLECTION</p>
             <h2 id="achievement-title">The discoveries you unlock.</h2>
             <p>Each badge marks a part of my story you have explored.</p>
+            <p class="achievement-count"><strong data-badges-collected>0</strong> / 8 badges collected</p>
+          </div>
+          <div class="collection-secret" data-after-four-secret hidden>
+            <button class="collection-secret-trigger" type="button" data-secret-trigger="after-four" hidden aria-label="Look closer for a hidden discovery">✦</button>
+            <p class="secret-note secret-motto" data-secret-message="after-four" hidden>Stay curious, keep growing.</p>
           </div>
           <div class="achievement-grid" data-achievement-grid>
-            <article class="achievement-badge" data-achievement="0" aria-label="Academic Explorer, locked">
-              <span class="achievement-icon" aria-hidden="true">∑</span><span class="achievement-state">LOCKED</span><h3>Academic Explorer</h3><p>Open the academic profile.</p>
+            <article class="achievement-badge" data-achievement="0" aria-label="Academic Explorer, not collected">
+              <span class="achievement-icon" aria-hidden="true">∑</span><span class="achievement-state">NOT COLLECTED</span><h3>Academic Explorer</h3><p>Open the academic profile.</p>
             </article>
-            <article class="achievement-badge" data-achievement="1" aria-label="Curious Mind, locked">
-              <span class="achievement-icon" aria-hidden="true">“</span><span class="achievement-state">LOCKED</span><h3>Curious Mind</h3><p>Reveal all three parts of the story.</p>
+            <article class="achievement-badge" data-achievement="1" aria-label="Curious Mind, not collected">
+              <span class="achievement-icon" aria-hidden="true">“</span><span class="achievement-state">NOT COLLECTED</span><h3>Curious Mind</h3><p>Reveal all three parts of the story.</p>
             </article>
-            <article class="achievement-badge" data-achievement="2" aria-label="Knowledge Seeker, locked">
-              <span class="achievement-icon" aria-hidden="true">◇</span><span class="achievement-state">LOCKED</span><h3>Knowledge Seeker</h3><p>Follow all three curiosity paths.</p>
+            <article class="achievement-badge" data-achievement="2" aria-label="Knowledge Seeker, not collected">
+              <span class="achievement-icon" aria-hidden="true">◇</span><span class="achievement-state">NOT COLLECTED</span><h3>Knowledge Seeker</h3><p>Follow all three curiosity paths.</p>
             </article>
-            <article class="achievement-badge" data-achievement="3" aria-label="Skill Collector, locked">
-              <span class="achievement-icon" aria-hidden="true">⌘</span><span class="achievement-state">LOCKED</span><h3>Skill Collector</h3><p>Enter all four skill labs.</p>
+            <article class="achievement-badge" data-achievement="3" aria-label="Skill Collector, not collected">
+              <span class="achievement-icon" aria-hidden="true">⌘</span><span class="achievement-state">NOT COLLECTED</span><h3>Skill Collector</h3><p>Enter all four skill labs.</p>
             </article>
-            <article class="achievement-badge" data-achievement="4" aria-label="Life Explorer, locked">
-              <span class="achievement-icon" aria-hidden="true">♫</span><span class="achievement-state">LOCKED</span><h3>Life Explorer</h3><p>Discover all three hobbies.</p>
+            <article class="achievement-badge" data-achievement="4" aria-label="Life Explorer, not collected">
+              <span class="achievement-icon" aria-hidden="true">♫</span><span class="achievement-state">NOT COLLECTED</span><h3>Life Explorer</h3><p>Discover all three hobbies.</p>
             </article>
-            <article class="achievement-badge" data-achievement="5" aria-label="Foundation Builder, locked">
-              <span class="achievement-icon" aria-hidden="true">π</span><span class="achievement-state">LOCKED</span><h3>Foundation Builder</h3><p>Explore both timeline points.</p>
+            <article class="achievement-badge" data-achievement="5" aria-label="Foundation Builder, not collected">
+              <span class="achievement-icon" aria-hidden="true">π</span><span class="achievement-state">NOT COLLECTED</span><h3>Foundation Builder</h3><p>Explore both timeline points.</p>
             </article>
-            <article class="achievement-badge" data-achievement="6" aria-label="Future Thinker, locked">
-              <span class="achievement-icon" aria-hidden="true">↗</span><span class="achievement-state">LOCKED</span><h3>Future Thinker</h3><p>Explore the present and future path.</p>
+            <article class="achievement-badge" data-achievement="6" aria-label="Future Thinker, not collected">
+              <span class="achievement-icon" aria-hidden="true">↗</span><span class="achievement-state">NOT COLLECTED</span><h3>Future Thinker</h3><p>Explore the present and future path.</p>
+            </article>
+            <article class="achievement-badge mini-test-badge" data-mini-test-badge aria-label="Curiosity in Action, not collected">
+              <span class="achievement-icon" aria-hidden="true">✦</span><span class="achievement-state">NOT COLLECTED</span><h3>Curiosity in Action</h3><p>Complete all three mini-tests.</p>
             </article>
           </div>
         </section>
@@ -415,7 +581,7 @@
       </div>
       <p class="final-message">Every journey begins with curiosity. Thank you for taking a closer look at mine.</p>
       <section class="final-achievements" aria-labelledby="final-achievements-title">
-        <h3 id="final-achievements-title">Your seven discoveries</h3>
+        <h3 id="final-achievements-title">Your achievements</h3>
         <div class="achievement-grid final-achievement-grid" data-final-badges></div>
       </section>
       <div class="final-actions">
