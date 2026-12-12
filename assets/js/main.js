@@ -501,12 +501,16 @@ timelineButtons.forEach((button) => {
   experience.querySelector("[data-education-reveal]").addEventListener("click", (event) => {
     const button = event.currentTarget;
     const profile = experience.querySelector("[data-education-profile]");
-    profile.hidden = false;
-    button.setAttribute("aria-expanded", "true");
-    button.disabled = true;
-    button.firstChild.nodeValue = "Academic profile revealed ";
-    state.explored.education = true;
-    persistAndRender("Academic profile revealed. Academic Explorer is ready to unlock.");
+    const expanded = button.getAttribute("aria-expanded") !== "true";
+    profile.hidden = !expanded;
+    profile.classList.toggle("is-expanded", expanded);
+    button.setAttribute("aria-expanded", String(expanded));
+    button.querySelector("span").textContent = expanded ? "↑" : "→";
+
+    if (expanded && !state.explored.education) {
+      state.explored.education = true;
+      persistAndRender("Education timeline explored. Academic Explorer is ready to unlock.");
+    }
   });
 
   experience.querySelectorAll("[data-story-part]").forEach((button) => {

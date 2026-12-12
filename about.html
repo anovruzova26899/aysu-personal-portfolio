@@ -141,17 +141,26 @@
             <div class="education-seal" aria-hidden="true">∑</div>
             <p class="card-eyebrow">Aysu's academic profile</p>
             <p class="education-prompt">A place, a field, and a chapter still unfolding.</p>
-            <button class="experience-button experience-button-outline" type="button" data-education-reveal aria-expanded="false" aria-controls="education-profile">Open academic profile <span aria-hidden="true">↗</span></button>
             <div class="education-profile" id="education-profile" data-education-profile hidden>
               <span class="profile-rule" aria-hidden="true"></span>
-              <p class="card-eyebrow">ADA University</p>
-              <h3>School of IT and Engineering</h3>
-              <p>Mathematics student</p>
-              <p class="profile-date">2025–2030 · Expected graduation</p>
+              <p class="card-eyebrow">Education</p>
+              <ol class="education-timeline">
+                <li class="education-timeline-entry">
+                  <span class="education-timeline-marker" aria-hidden="true"></span>
+                  <h3>Secondary School No. 26</h3>
+                  <p>2014–2025</p>
+                </li>
+                <li class="education-timeline-entry">
+                  <span class="education-timeline-marker" aria-hidden="true"></span>
+                  <h3>ADA University</h3>
+                  <p><span class="education-department">School of IT and Engineering</span>Mathematics <span aria-hidden="true">|</span> 2025–Present</p>
+                </li>
+              </ol>
             </div>
+            <button class="experience-button experience-button-outline" type="button" data-education-reveal aria-expanded="false" aria-controls="education-profile">Education <span aria-hidden="true">→</span></button>
           </div>
           <div class="level-continue">
-            <p>Explore the profile to reveal this discovery.</p>
+            <p>Explore the education timeline to complete this discovery.</p>
             <button class="experience-button experience-button-primary" type="button" data-complete-level="1" disabled>Complete discovery <span aria-hidden="true">→</span></button>
           </div>
         </section>
@@ -301,6 +310,23 @@
             </div>
             <div class="memory-reveal" data-past-reveal aria-live="polite"><p class="card-eyebrow">A NOTE FROM THE PAST</p><p>Select a point to reveal its place in my story.</p></div>
           </div>
+          <section class="entrance-exam-results" aria-labelledby="entrance-exam-title">
+            <h3 id="entrance-exam-title">University Entrance Exam Results</h3>
+            <div class="exam-score-grid">
+              <article class="exam-score-card exam-score-total">
+                <p class="exam-score-label">Total Score</p>
+                <p class="exam-score-value"><strong>664.6</strong><span> / 700</span></p>
+              </article>
+              <article class="exam-score-card">
+                <p class="exam-score-label">Graduation Exam</p>
+                <p class="exam-score-value"><strong>291.5</strong><span> / 300</span></p>
+              </article>
+              <article class="exam-score-card">
+                <p class="exam-score-label">Block Exam</p>
+                <p class="exam-score-value"><strong>373.1</strong><span> / 400</span></p>
+              </article>
+            </div>
+          </section>
           <div class="level-continue">
             <p>Explore both timeline points to complete this discovery.</p>
             <button class="experience-button experience-button-primary" type="button" data-complete-level="6" disabled>Complete discovery <span aria-hidden="true">→</span></button>
