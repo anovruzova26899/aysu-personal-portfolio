@@ -27,6 +27,7 @@
       <a class="nav-link" href="./index.html">Home</a>
       <a class="nav-link nav-link-current" href="./about.html" aria-current="page">About</a>
       <a class="nav-link" href="./projects.html">Projects</a>
+      <a class="nav-link" href="./math-challenge.html">Math Challenge</a>
       <!-- Replace this destination with your own GitHub profile URL. -->
       <a class="nav-github" href="https://github.com/" target="_blank" rel="noreferrer">
         GitHub <span aria-hidden="true">↗</span>
@@ -34,188 +35,380 @@
     </nav>
   </header>
 
-  <main id="main">
-    <section class="about-hero page-wrap" aria-labelledby="about-title">
-      <div class="about-heading">
-        <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> A little more about me</p>
-        <h1 id="about-title">The person<br>behind the <em>curiosity.</em></h1>
-        <p class="about-hero-copy">
-          I'm Aysu, a Mathematics student at ADA University. I value learning, patience, and personal growth. I also enjoy solving problems and sharing knowledge with others.
-        </p>
+  <main id="main" class="experience-page">
+    <section class="experience-welcome page-wrap" data-welcome aria-labelledby="experience-title">
+      <div class="experience-welcome-copy">
+        <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> A personal story in seven discoveries</p>
+        <h1 id="experience-title">THE WORLD<br><em>OF AYSU</em></h1>
+        <p class="experience-subtitle">Seven Discoveries. One Journey.</p>
+        <p class="experience-intro">Welcome to my world. Explore my academic journey, interests, skills, and ambitions through seven interactive discoveries.</p>
       </div>
-      <div class="about-emblem" aria-hidden="true">
-        <span class="about-emblem-ring about-emblem-ring-outer"></span>
-        <span class="about-emblem-ring about-emblem-ring-inner"></span>
-        <span class="about-emblem-initials">A<span>N</span></span>
-        <span class="about-emblem-caption">a personal perspective</span>
-        <span class="about-emblem-mark">+</span>
+
+      <div class="experience-map-card">
+        <div class="experience-map-heading">
+          <span>THE JOURNEY MAP</span>
+          <span aria-hidden="true">01 — 07</span>
+        </div>
+        <div class="journey-map" data-journey-map>
+          <svg class="journey-map-art" viewBox="0 0 920 220" role="img" aria-labelledby="welcome-map-title welcome-map-description">
+            <title id="welcome-map-title">A seven-point journey map</title>
+            <desc id="welcome-map-description">A winding line connects seven undiscovered points.</desc>
+            <path d="M 42 160 C 105 160 110 64 180 72 S 255 168 320 153 S 390 54 460 62 S 535 169 600 154 S 675 62 740 70 S 815 164 878 158"></path>
+          </svg>
+          <nav aria-label="Seven discoveries preview">
+            <ol class="journey-map-list">
+              <li style="--node-x: 4.6%; --node-y: 73%"><button class="journey-node" type="button" data-map-level="1" disabled aria-label="Level 1: Education"><span>01</span></button></li>
+              <li style="--node-x: 19.6%; --node-y: 33%"><button class="journey-node" type="button" data-map-level="2" disabled aria-label="Level 2: A Little Context"><span>02</span></button></li>
+              <li style="--node-x: 34.8%; --node-y: 69.5%"><button class="journey-node" type="button" data-map-level="3" disabled aria-label="Level 3: Academic Interests"><span>03</span></button></li>
+              <li style="--node-x: 50%; --node-y: 28%"><button class="journey-node" type="button" data-map-level="4" disabled aria-label="Level 4: Skills"><span>04</span></button></li>
+              <li style="--node-x: 65.2%; --node-y: 70%"><button class="journey-node" type="button" data-map-level="5" disabled aria-label="Level 5: Outside the Classroom"><span>05</span></button></li>
+              <li style="--node-x: 80.4%; --node-y: 32%"><button class="journey-node" type="button" data-map-level="6" disabled aria-label="Level 6: My Past"><span>06</span></button></li>
+              <li style="--node-x: 95.4%; --node-y: 72%"><button class="journey-node" type="button" data-map-level="7" disabled aria-label="Level 7: My Now and Next"><span>07</span></button></li>
+            </ol>
+          </nav>
+          <button class="map-secret" type="button" data-secret-trigger="map" aria-label="Investigate the quiet mathematical symbol">∴</button>
+          <p class="secret-note" data-secret-message="map" hidden>A small mark for the connections curiosity can uncover.</p>
+        </div>
+        <div class="experience-progress-summary" aria-label="Journey progress">
+          <span><strong data-progress-completed>0</strong> / 7 discoveries</span>
+          <span><strong data-progress-remaining>7</strong> remaining</span>
+          <span><strong data-progress-percent>0.00%</strong></span>
+        </div>
+        <div class="experience-progress-track" role="progressbar" aria-label="Journey completion" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" data-progress-meter>
+          <span data-progress-fill></span>
+        </div>
+      </div>
+
+      <div class="experience-welcome-action">
+        <p>Seven points. One story. Take the first step when you are ready.</p>
+        <button class="experience-button experience-button-primary" type="button" data-start-exploring>Start Exploring <span aria-hidden="true">→</span></button>
       </div>
     </section>
 
-    <div class="about-content page-wrap">
-      <section class="about-section about-story" aria-labelledby="story-title">
-        <div class="about-section-label">
-          <span>01 / INTRODUCTION</span>
-          <span class="about-label-rule" aria-hidden="true"></span>
+    <p class="experience-status page-wrap" data-experience-status role="status" aria-live="polite"></p>
+
+    <div class="experience-hub" data-experience-hub hidden>
+      <h1 class="experience-sr-only">The World of Aysu</h1>
+      <section class="journey-console page-wrap" aria-label="Your journey progress and map">
+        <div class="journey-console-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> YOUR JOURNEY</p>
+            <h2>Seven discoveries, one path.</h2>
+          </div>
+          <div class="journey-console-actions">
+            <a class="experience-text-link" href="#achievement-collection">View achievements <span aria-hidden="true">↓</span></a>
+            <button class="experience-reset-link" type="button" data-open-reset>Reset journey</button>
+          </div>
         </div>
-        <div class="about-section-body">
-          <h2 id="story-title">A little context</h2>
-          <p>
-            <span class="placeholder">My journey with mathematics began long before university. Since childhood, I have been fascinated by numbers, patterns, and the logic behind problems. What started as a simple interest gradually became something I wanted to pursue academically.</span>
+        <div class="experience-progress-summary" aria-label="Journey progress">
+          <span><strong data-progress-completed>0</strong> / 7 discoveries completed</span>
+          <span><strong data-progress-remaining>7</strong> remaining</span>
+          <span><strong data-progress-percent>0.00%</strong></span>
+        </div>
+        <div class="experience-progress-track" role="progressbar" aria-label="Journey completion" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" data-progress-meter>
+          <span data-progress-fill></span>
+        </div>
+        <div class="journey-map journey-map-live" data-journey-map>
+          <svg class="journey-map-art" viewBox="0 0 920 220" aria-hidden="true" focusable="false">
+            <path d="M 42 160 C 105 160 110 64 180 72 S 255 168 320 153 S 390 54 460 62 S 535 169 600 154 S 675 62 740 70 S 815 164 878 158"></path>
+          </svg>
+          <nav aria-label="Seven discoveries">
+            <ol class="journey-map-list">
+              <li style="--node-x: 4.6%; --node-y: 73%"><button class="journey-node" type="button" data-map-level="1" aria-label="Level 1: Education"><span>01</span></button></li>
+              <li style="--node-x: 19.6%; --node-y: 33%"><button class="journey-node" type="button" data-map-level="2" aria-label="Level 2: A Little Context"><span>02</span></button></li>
+              <li style="--node-x: 34.8%; --node-y: 69.5%"><button class="journey-node" type="button" data-map-level="3" aria-label="Level 3: Academic Interests"><span>03</span></button></li>
+              <li style="--node-x: 50%; --node-y: 28%"><button class="journey-node" type="button" data-map-level="4" aria-label="Level 4: Skills"><span>04</span></button></li>
+              <li style="--node-x: 65.2%; --node-y: 70%"><button class="journey-node" type="button" data-map-level="5" aria-label="Level 5: Outside the Classroom"><span>05</span></button></li>
+              <li style="--node-x: 80.4%; --node-y: 32%"><button class="journey-node" type="button" data-map-level="6" aria-label="Level 6: My Past"><span>06</span></button></li>
+              <li style="--node-x: 95.4%; --node-y: 72%"><button class="journey-node" type="button" data-map-level="7" aria-label="Level 7: My Now and Next"><span>07</span></button></li>
+            </ol>
+          </nav>
+          <button class="map-secret" type="button" data-secret-trigger="map" aria-label="Investigate the quiet mathematical symbol">∴</button>
+          <p class="secret-note" data-secret-message="map" hidden>A small mark for the connections curiosity can uncover.</p>
+        </div>
+        <button class="map-secret map-secret-late" type="button" data-secret-trigger="after-four" hidden aria-label="Look closer at the journey">✦</button>
+        <p class="secret-note" data-secret-message="after-four" hidden>You found the quiet point: there is always more to notice.</p>
+      </section>
+
+      <div class="experience-levels page-wrap">
+        <section class="experience-level" data-level-screen="1" aria-labelledby="level-1-title" hidden>
+          <header class="level-heading">
+            <p class="level-overline">LEVEL 01 <span aria-hidden="true">/</span> EDUCATION</p>
+            <h2 id="level-1-title">Unlock My Academic World</h2>
+            <p class="level-theme">An academic profile, waiting behind its seal.</p>
+          </header>
+          <div class="education-reveal-card">
+            <div class="education-seal" aria-hidden="true">∑</div>
+            <p class="card-eyebrow">Aysu's academic profile</p>
+            <p class="education-prompt">A place, a field, and a chapter still unfolding.</p>
+            <button class="experience-button experience-button-outline" type="button" data-education-reveal aria-expanded="false" aria-controls="education-profile">Open academic profile <span aria-hidden="true">↗</span></button>
+            <div class="education-profile" id="education-profile" data-education-profile hidden>
+              <span class="profile-rule" aria-hidden="true"></span>
+              <p class="card-eyebrow">ADA University</p>
+              <h3>Mathematics</h3>
+              <p>Mathematics student</p>
+              <p class="profile-date">2025–2030 · Expected graduation</p>
+            </div>
+          </div>
+          <div class="level-continue">
+            <p>Explore the profile to reveal this discovery.</p>
+            <button class="experience-button experience-button-primary" type="button" data-complete-level="1" disabled>Complete discovery <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <section class="experience-level" data-level-screen="2" aria-labelledby="level-2-title" hidden>
+          <header class="level-heading">
+            <p class="level-overline">LEVEL 02 <span aria-hidden="true">/</span> A LITTLE CONTEXT</p>
+            <h2 id="level-2-title">A Little About Me</h2>
+            <p class="level-theme">A few thoughts that tell my story.</p>
+          </header>
+          <div class="story-discovery">
+            <div class="story-chapter-list" role="group" aria-label="Reveal each part of the story">
+              <button class="story-chapter" type="button" data-story-part="0" aria-pressed="false"><span>01</span><span>— Where My Story Begins</span><span aria-hidden="true">+</span></button>
+              <button class="story-chapter" type="button" data-story-part="1" aria-pressed="false"><span>02</span><span>— What Matters to Me</span><span aria-hidden="true">+</span></button>
+              <button class="story-chapter" type="button" data-story-part="2" aria-pressed="false"><span>03</span><span>— What I Enjoy</span><span aria-hidden="true">+</span></button>
+            </div>
+            <div class="story-reveal" data-story-reveal aria-live="polite">
+              <span class="story-reveal-mark" aria-hidden="true">“</span>
+              <p>Choose a chapter on the left to discover the story.</p>
+            </div>
+          </div>
+          <div class="level-continue">
+            <p>Reveal all three thoughts to complete this discovery.</p>
+            <button class="experience-button experience-button-primary" type="button" data-complete-level="2" disabled>Complete discovery <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <section class="experience-level" data-level-screen="3" aria-labelledby="level-3-title" hidden>
+          <header class="level-heading">
+            <p class="level-overline">LEVEL 03 <span aria-hidden="true">/</span> ACADEMIC INTERESTS</p>
+            <h2 id="level-3-title">Choose Your Curiosity</h2>
+            <p class="level-theme">Three directions I am curious to explore. Open each path to see where it leads.</p>
+          </header>
+          <div class="discovery-path-grid">
+            <button class="discovery-path" type="button" data-interest-path="0" aria-expanded="false">
+              <span class="discovery-symbol" aria-hidden="true">∑</span><span class="discovery-path-title">Mathematics</span><span class="discovery-path-hint">Open this path <span aria-hidden="true">↗</span></span>
+              <span class="discovery-path-detail" hidden>Exploring mathematical concepts, patterns, and problem-solving.</span>
+            </button>
+            <button class="discovery-path" type="button" data-interest-path="1" aria-expanded="false">
+              <span class="discovery-symbol" aria-hidden="true">&lt;/&gt;</span><span class="discovery-path-title">Technology</span><span class="discovery-path-hint">Open this path <span aria-hidden="true">↗</span></span>
+              <span class="discovery-path-detail" hidden>Learning how technology can make everyday tasks easier and solve problems.</span>
+            </button>
+            <button class="discovery-path" type="button" data-interest-path="2" aria-expanded="false">
+              <span class="discovery-symbol" aria-hidden="true">◌</span><span class="discovery-path-title">Data Analytics</span><span class="discovery-path-hint">Open this path <span aria-hidden="true">↗</span></span>
+              <span class="discovery-path-detail" hidden>Developing an interest in data, analysis, and finding meaningful insights.</span>
+            </button>
+          </div>
+          <div class="interest-bonus" data-interest-secret hidden>
+            <button class="secret-discovery-button" type="button" data-secret-trigger="interests" aria-label="Reveal a bonus discovery">A fourth point has appeared <span aria-hidden="true">✦</span></button>
+            <p class="secret-note" data-secret-message="interests" hidden>Patterns make room for unexpected connections.</p>
+          </div>
+          <div class="level-continue">
+            <p>Explore all three paths to complete this discovery.</p>
+            <button class="experience-button experience-button-primary" type="button" data-complete-level="3" disabled>Complete discovery <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <section class="experience-level" data-level-screen="4" aria-labelledby="level-4-title" hidden>
+          <header class="level-heading">
+            <p class="level-overline">LEVEL 04 <span aria-hidden="true">/</span> SKILLS</p>
+            <h2 id="level-4-title">The Skill Lab</h2>
+            <p class="level-theme">A closer look at the skills I continue to develop.</p>
+          </header>
+          <div class="skill-lab">
+            <div class="skill-selector" role="group" aria-label="Select a skill">
+              <button class="skill-selector-button" type="button" data-skill-select="0" aria-pressed="false"><span>01</span>Mathematical Problem-Solving</button>
+              <button class="skill-selector-button" type="button" data-skill-select="1" aria-pressed="false"><span>02</span>Microsoft Excel</button>
+              <button class="skill-selector-button" type="button" data-skill-select="2" aria-pressed="false"><span>03</span>Python (Basic)</button>
+              <button class="skill-selector-button" type="button" data-skill-select="3" aria-pressed="false"><span>04</span>Critical Thinking</button>
+            </div>
+            <div class="skill-lab-panel" aria-live="polite">
+              <p class="skill-lab-prompt" data-skill-placeholder>Choose a skill to enter its lab.</p>
+              <article class="skill-panel" data-skill-panel="0" hidden>
+                <p class="card-eyebrow">SKILL 01 / MATHEMATICAL PROBLEM-SOLVING</p>
+                <h3>Mathematical Problem-Solving</h3>
+                <p class="skill-description">Solving problems through logical and analytical thinking.</p>
+                <p class="skill-example"><strong>Illustrative example</strong>Rearrange 2x + 3 = 11 by subtracting 3 and dividing by 2.</p>
+                <details class="skill-challenge"><summary>Try an optional mini challenge</summary><p>What value of x makes 2x + 3 = 11 true?</p><button class="challenge-answer" type="button" data-challenge-answer aria-expanded="false">Reveal one possible answer</button><p class="challenge-solution" hidden>x = 4: subtract 3 from both sides, then divide by 2.</p></details>
+              </article>
+              <article class="skill-panel" data-skill-panel="1" hidden>
+                <p class="card-eyebrow">SKILL 02 / MICROSOFT EXCEL</p>
+                <h3>Microsoft Excel</h3>
+                <p class="skill-description">Using formulas, functions, and spreadsheets.</p>
+                <p class="skill-example"><strong>Illustrative example</strong>Use a SUM formula to total a short list of values.</p>
+                <details class="skill-challenge"><summary>Try an optional mini challenge</summary><p>Which spreadsheet function adds values together?</p><button class="challenge-answer" type="button" data-challenge-answer aria-expanded="false">Reveal one possible answer</button><p class="challenge-solution" hidden>SUM adds the values in the selected cells.</p></details>
+              </article>
+              <article class="skill-panel" data-skill-panel="2" hidden>
+                <p class="card-eyebrow">SKILL 03 / PYTHON (BASIC)</p>
+                <h3>Python (Basic)</h3>
+                <p class="skill-description">Writing simple code and learning programming fundamentals.</p>
+                <p class="skill-example"><strong>Illustrative example</strong>Write a short loop that adds values in a list.</p>
+                <details class="skill-challenge"><summary>Try an optional mini challenge</summary><p>Which keyword begins a Python loop over items in a list?</p><button class="challenge-answer" type="button" data-challenge-answer aria-expanded="false">Reveal one possible answer</button><p class="challenge-solution" hidden>The <code>for</code> keyword begins a loop over items.</p></details>
+              </article>
+              <article class="skill-panel" data-skill-panel="3" hidden>
+                <p class="card-eyebrow">SKILL 04 / CRITICAL THINKING</p>
+                <h3>Critical Thinking</h3>
+                <p class="skill-description">Analyzing information and considering different approaches.</p>
+                <p class="skill-example"><strong>Illustrative example</strong>Compare two solution methods and check the assumptions each one uses.</p>
+                <details class="skill-challenge"><summary>Try an optional mini challenge</summary><p>If two methods give different answers, what is a useful first step?</p><button class="challenge-answer" type="button" data-challenge-answer aria-expanded="false">Reveal one possible answer</button><p class="challenge-solution" hidden>Recheck the assumptions and calculations in both methods.</p></details>
+              </article>
+            </div>
+          </div>
+          <p class="skill-challenge-link">
+            <span>Put your thinking into practice.</span>
+            <a class="experience-text-link" href="./math-challenge.html">Try Math Challenge <span aria-hidden="true">↗</span></a>
           </p>
-        </div>
-      </section>
+          <div class="level-continue">
+            <p>Open each of the four skill labs to complete this discovery.</p>
+            <button class="experience-button experience-button-primary" type="button" data-complete-level="4" disabled>Complete discovery <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
 
-      <section class="about-section" aria-labelledby="education-title">
-        <div class="about-section-label">
-          <span>02 / EDUCATION</span>
-          <span class="about-label-rule" aria-hidden="true"></span>
-        </div>
-        <div class="about-section-body">
-          <h2 id="education-title">Where I’m learning</h2>
-          <article class="education-card">
-            <span class="education-index" aria-hidden="true"></span>
-            <div>
-              <p class="card-eyebrow">Education</p>
-              <h3>ADA University</h3>
-              <p class="education-place">Mathematics student</p>
-              <p class="education-place">2025–2030 · Expected graduation</p>
-            </div>
-            <span class="education-symbol" aria-hidden="true">∑</span>
-          </article>
-        </div>
-      </section>
+        <section class="experience-level" data-level-screen="5" aria-labelledby="level-5-title" hidden>
+          <header class="level-heading">
+            <p class="level-overline">LEVEL 05 <span aria-hidden="true">/</span> OUTSIDE THE CLASSROOM</p>
+            <h2 id="level-5-title">Beyond Academics</h2>
+            <p class="level-theme">A small gallery of things I enjoy beyond my studies. Open each frame to discover its note.</p>
+          </header>
+          <div class="hobby-gallery">
+            <button class="hobby-frame" type="button" data-hobby-frame="0" aria-expanded="false">
+              <span class="hobby-frame-number">01 / SOUND</span><span class="hobby-symbol" aria-hidden="true">♫</span><span class="hobby-title">Music</span><span class="hobby-reveal" hidden>In my free time, I enjoy listening to music. It helps me relax and take a break from my daily routine.</span><span class="hobby-frame-action">Reveal <span aria-hidden="true">↗</span></span>
+            </button>
+            <button class="hobby-frame" type="button" data-hobby-frame="1" aria-expanded="false">
+              <span class="hobby-frame-number">02 / OUTDOORS</span><span class="hobby-symbol" aria-hidden="true">↗</span><span class="hobby-title">Walking</span><span class="hobby-reveal" hidden>I enjoy walking in my free time. It gives me a chance to spend time outdoors, clear my mind, and take a break from my daily routine.</span><span class="hobby-frame-action">Reveal <span aria-hidden="true">↗</span></span>
+            </button>
+            <button class="hobby-frame" type="button" data-hobby-frame="2" aria-expanded="false">
+              <span class="hobby-frame-number">03 / IN MOTION</span><span class="hobby-symbol" aria-hidden="true">◉</span><span class="hobby-title">Volleyball</span><span class="hobby-reveal" hidden>I enjoy playing volleyball because it allows me to stay active, work as part of a team, and have fun.</span><span class="hobby-frame-action">Reveal <span aria-hidden="true">↗</span></span>
+            </button>
+          </div>
+          <div class="level-continue">
+            <p>Open all three frames to complete this discovery.</p>
+            <button class="experience-button experience-button-primary" type="button" data-complete-level="5" disabled>Complete discovery <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
 
-      <section class="about-section" aria-labelledby="learning-title">
-        <div class="about-section-label">
-          <span>03 / LEARNING</span>
-          <span class="about-label-rule" aria-hidden="true"></span>
-        </div>
-        <div class="about-section-body">
-          <h2 id="learning-title">Academic Interests</h2>
-          <div class="about-card-grid">
-            <div class="interest-card-grid">
-              <article class="detail-card">
-                <span class="detail-card-number" aria-hidden="true">01</span>
-                <h3>Mathematics</h3>
-                <p>Exploring mathematical concepts, patterns, and problem-solving.</p>
-              </article>
-              <article class="detail-card">
-                <span class="detail-card-number" aria-hidden="true">02</span>
-                <h3>Technology</h3>
-                <p>Learning how technology can make everyday tasks easier and solve problems.</p>
-              </article>
-              <article class="detail-card">
-                <span class="detail-card-number" aria-hidden="true">03</span>
-                <h3>Data Analytics</h3>
-                <p>Developing an interest in data, analysis, and finding meaningful insights.</p>
-              </article>
+        <section class="experience-level" data-level-screen="6" aria-labelledby="level-6-title" hidden>
+          <header class="level-heading">
+            <p class="level-overline">LEVEL 06 <span aria-hidden="true">/</span> MY PAST</p>
+            <h2 id="level-6-title">Memory Lane</h2>
+            <p class="level-theme">During the 5th and 6th grades, I participated in two mathematics competitions. These competitions gave me an opportunity to test my abilities and experience a different side of mathematics. Follow the timeline points to learn which ones.</p>
+          </header>
+          <div class="memory-timeline">
+            <div class="memory-timeline-track" aria-hidden="true"></div>
+            <div class="memory-points" role="group" aria-label="Explore the mathematics competitions">
+              <button class="memory-point" type="button" data-past-point="0" aria-pressed="false"><span class="memory-point-marker" aria-hidden="true">01</span><span class="memory-point-label">Kangaroo Mathematics Competition</span></button>
+              <button class="memory-point" type="button" data-past-point="1" aria-pressed="false"><span class="memory-point-marker" aria-hidden="true">02</span><span class="memory-point-label">Lütfi Zadeh Olympiad</span></button>
             </div>
-            <section class="skills-section" aria-labelledby="skills-title">
-              <h3 id="skills-title">Skills</h3>
-              <div class="skills-card-grid">
-                <article class="detail-card skills-card">
-                  <span class="detail-card-number" aria-hidden="true">01</span>
-                  <h4>Mathematical Problem-Solving</h4>
-                  <p>Solving problems through logical and analytical thinking.</p>
-                </article>
-                <article class="detail-card skills-card">
-                  <span class="detail-card-number" aria-hidden="true">02</span>
-                  <h4>Microsoft Excel</h4>
-                  <p>Using formulas, functions, and spreadsheets.</p>
-                </article>
-                <article class="detail-card skills-card">
-                  <span class="detail-card-number" aria-hidden="true">03</span>
-                  <h4>Python (Basic)</h4>
-                  <p>Writing simple code and learning programming fundamentals.</p>
-                </article>
-                <article class="detail-card skills-card">
-                  <span class="detail-card-number" aria-hidden="true">04</span>
-                  <h4>Critical Thinking</h4>
-                  <p>Analyzing information and considering different approaches.</p>
-                </article>
+            <div class="memory-reveal" data-past-reveal aria-live="polite"><p class="card-eyebrow">A NOTE FROM THE PAST</p><p>Select a point to reveal its place in my story.</p></div>
+          </div>
+          <div class="level-continue">
+            <p>Explore both timeline points to complete this discovery.</p>
+            <button class="experience-button experience-button-primary" type="button" data-complete-level="6" disabled>Complete discovery <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <section class="experience-level" data-level-screen="7" aria-labelledby="level-7-title" hidden>
+          <header class="level-heading">
+            <p class="level-overline">LEVEL 07 <span aria-hidden="true">/</span> MY NOW &amp; NEXT</p>
+            <h2 id="level-7-title">From Present to Possibilities</h2>
+            <p class="level-theme">One connected journey: the work and learning of today, opening toward ambitions for tomorrow.</p>
+          </header>
+          <div class="now-next-pathway">
+            <section class="pathway-part pathway-now" aria-labelledby="pathway-now-title">
+              <p class="pathway-label">PART A <span aria-hidden="true">/</span> NOW</p>
+              <h3 id="pathway-now-title">My Present</h3>
+              <p class="pathway-intro">A snapshot of what I am learning and doing now.</p>
+              <div class="pathway-points" role="group" aria-label="Explore my present">
+                <button class="pathway-point" type="button" data-path-group="now" data-path-point="0" aria-pressed="false"><span>01</span>Studying Mathematics</button>
+                <button class="pathway-point" type="button" data-path-group="now" data-path-point="1" aria-pressed="false"><span>02</span>Mathematics tutoring</button>
+                <button class="pathway-point" type="button" data-path-group="now" data-path-point="2" aria-pressed="false"><span>03</span>University events</button>
+                <button class="pathway-point" type="button" data-path-group="now" data-path-point="3" aria-pressed="false"><span>04</span>Growing through learning</button>
               </div>
+              <div class="pathway-reveal" data-path-reveal="now" aria-live="polite"><p>Choose a point to reveal this part of the journey.</p></div>
+            </section>
+            <span class="pathway-connector" aria-hidden="true"><span>→</span></span>
+            <section class="pathway-part pathway-next" aria-labelledby="pathway-next-title">
+              <p class="pathway-label">PART B <span aria-hidden="true">/</span> NEXT · AMBITIONS</p>
+              <h3 id="pathway-next-title">My Future</h3>
+              <p class="pathway-intro">Possibilities I hope to explore. These are future goals, not completed achievements.</p>
+              <div class="pathway-points" role="group" aria-label="Explore my future ambitions">
+                <button class="pathway-point" type="button" data-path-group="next" data-path-point="0" aria-pressed="false"><span>01</span>Data Analytics</button>
+                <button class="pathway-point" type="button" data-path-group="next" data-path-point="1" aria-pressed="false"><span>02</span>IT and technology</button>
+                <button class="pathway-point" type="button" data-path-group="next" data-path-point="2" aria-pressed="false"><span>03</span>Strengthening knowledge</button>
+                <button class="pathway-point" type="button" data-path-group="next" data-path-point="3" aria-pressed="false"><span>04</span>Real-world possibilities</button>
+              </div>
+              <div class="pathway-reveal" data-path-reveal="next" aria-live="polite"><p>Choose a point to reveal where I hope to go.</p></div>
             </section>
           </div>
-        </div>
-      </section>
+          <div class="level-continue">
+            <p>Explore all present and future points to complete this final discovery.</p>
+            <button class="experience-button experience-button-primary" type="button" data-complete-level="7" disabled>Complete discovery <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
 
-      <section class="about-section about-personal" aria-labelledby="personal-title">
-        <div class="about-section-label">
-          <span>04 / OUTSIDE CLASS</span>
-          <span class="about-label-rule" aria-hidden="true"></span>
-        </div>
-        <div class="about-section-body">
-          <h2 id="personal-title">Life Beyond the Lecture Notes</h2>
-          <div class="activity-card-grid">
-            <article class="detail-card">
-              <span class="detail-card-number" aria-hidden="true">01</span>
-              <h3>Music</h3>
-              <p>In my free time, I enjoy listening to music. It helps me relax and take a break from my daily routine.</p>
+        <section class="achievement-collection" id="achievement-collection" aria-labelledby="achievement-title">
+          <div class="achievement-heading">
+            <h2 id="achievement-title">The discoveries you unlock.</h2>
+            <p>Each badge marks a part of my story you have explored.</p>
+          </div>
+          <div class="achievement-grid" data-achievement-grid>
+            <article class="achievement-badge" data-achievement="0" aria-label="Academic Explorer, locked">
+              <span class="achievement-icon" aria-hidden="true">∑</span><span class="achievement-state">LOCKED</span><h3>Academic Explorer</h3><p>Open the academic profile.</p>
             </article>
-            <article class="detail-card">
-              <span class="detail-card-number" aria-hidden="true">02</span>
-              <h3>Walking</h3>
-              <p>I enjoy walking in my free time. It gives me a chance to spend time outdoors, clear my mind, and take a break from my daily routine.</p>
+            <article class="achievement-badge" data-achievement="1" aria-label="Curious Mind, locked">
+              <span class="achievement-icon" aria-hidden="true">“</span><span class="achievement-state">LOCKED</span><h3>Curious Mind</h3><p>Reveal all three parts of the story.</p>
             </article>
-            <article class="detail-card">
-              <span class="detail-card-number" aria-hidden="true">03</span>
-              <h3>Volleyball</h3>
-              <p>I enjoy playing volleyball because it allows me to stay active, work as part of a team, and have fun.</p>
+            <article class="achievement-badge" data-achievement="2" aria-label="Knowledge Seeker, locked">
+              <span class="achievement-icon" aria-hidden="true">◇</span><span class="achievement-state">LOCKED</span><h3>Knowledge Seeker</h3><p>Follow all three curiosity paths.</p>
+            </article>
+            <article class="achievement-badge" data-achievement="3" aria-label="Skill Collector, locked">
+              <span class="achievement-icon" aria-hidden="true">⌘</span><span class="achievement-state">LOCKED</span><h3>Skill Collector</h3><p>Enter all four skill labs.</p>
+            </article>
+            <article class="achievement-badge" data-achievement="4" aria-label="Life Explorer, locked">
+              <span class="achievement-icon" aria-hidden="true">♫</span><span class="achievement-state">LOCKED</span><h3>Life Explorer</h3><p>Discover all three hobbies.</p>
+            </article>
+            <article class="achievement-badge" data-achievement="5" aria-label="Foundation Builder, locked">
+              <span class="achievement-icon" aria-hidden="true">π</span><span class="achievement-state">LOCKED</span><h3>Foundation Builder</h3><p>Explore both timeline points.</p>
+            </article>
+            <article class="achievement-badge" data-achievement="6" aria-label="Future Thinker, locked">
+              <span class="achievement-icon" aria-hidden="true">↗</span><span class="achievement-state">LOCKED</span><h3>Future Thinker</h3><p>Explore the present and future path.</p>
             </article>
           </div>
-        </div>
-      </section>
-
-      <section class="about-timeline" aria-labelledby="timeline-title">
-        <div class="timeline-intro">
-          <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> A work in progress</p>
-          <h2 id="timeline-title">My curiosity, in chapters.</h2>
-          <p>Choose a point in the timeline to see its note. You can fill in the personal details as your story takes shape.</p>
-        </div>
-
-        <div class="timeline-controls" role="group" aria-label="Choose a timeline chapter">
-          <span class="timeline-track" aria-hidden="true"></span>
-          <button class="timeline-step" type="button" aria-controls="timeline-past" aria-pressed="false" data-timeline-button>
-            <span class="timeline-marker" aria-hidden="true"></span>
-            <span class="timeline-step-label">Past</span>
-          </button>
-          <button class="timeline-step" type="button" aria-controls="timeline-now" aria-pressed="true" data-timeline-button>
-            <span class="timeline-marker" aria-hidden="true"></span>
-            <span class="timeline-step-label">Now</span>
-          </button>
-          <button class="timeline-step" type="button" aria-controls="timeline-next" aria-pressed="false" data-timeline-button>
-            <span class="timeline-marker" aria-hidden="true"></span>
-            <span class="timeline-step-label">Next</span>
-          </button>
-        </div>
-
-        <div class="timeline-panel" id="timeline-past" data-timeline-panel hidden>
-          <span class="timeline-panel-number" aria-hidden="true">01</span>
-          <div>
-            <p class="card-eyebrow">Past chapter</p>
-            <h3>My First Academic Challenges</h3>
-            <p>During the 5th and 6th grades, I participated in two mathematics competitions: the Kangaroo Mathematics Competition and the Lütfi Zadeh Olympiad. These competitions gave me an opportunity to test my abilities and experience a different side of mathematics.</p>
-          </div>
-        </div>
-        <div class="timeline-panel" id="timeline-now" data-timeline-panel aria-live="polite">
-          <span class="timeline-panel-number" aria-hidden="true">02</span>
-          <div>
-            <p class="card-eyebrow">Current chapter</p>
-            <h3>Building My Own Path</h3>
-            <p>I am currently exploring new opportunities, developing my skills, and discovering more about my interests. Alongside my studies, I work as a mathematics tutor and take part in different university events, including workshops. These experiences allow me to share knowledge, exchange ideas, meet new people, and grow both academically and personally.</p>
-          </div>
-        </div>
-        <div class="timeline-panel" id="timeline-next" data-timeline-panel hidden>
-          <span class="timeline-panel-number" aria-hidden="true">03</span>
-          <div>
-            <p class="card-eyebrow">A direction to explore</p>
-            <h3>Exploring Future Possibilities</h3>
-            <p>In the future, I hope to pursue a master's degree in Data Analytics and continue exploring the field of IT. I want to strengthen my knowledge of technology, develop my analytical skills, and discover how data and technology can work together to solve real-world problems.</p>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
+
+    <section class="experience-final page-wrap" data-final-reveal aria-labelledby="final-title" hidden>
+      <div class="final-orbit" aria-hidden="true"><span>∑</span><span>π</span><span>∞</span></div>
+      <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> SEVEN DISCOVERIES COMPLETE</p>
+      <h1 id="final-title">AYSU'S WORLD<br><em>UNLOCKED</em></h1>
+      <div class="final-stats">
+        <span><strong>7/7</strong> discoveries completed</span>
+        <span><strong>100%</strong> progress</span>
+        <span><strong data-secret-count>0 / 3</strong> hidden discoveries found</span>
+      </div>
+      <p class="final-message">Every journey begins with curiosity. Thank you for taking a closer look at mine.</p>
+      <section class="final-achievements" aria-labelledby="final-achievements-title">
+        <h3 id="final-achievements-title">Your seven discoveries</h3>
+        <div class="achievement-grid final-achievement-grid" data-final-badges></div>
+      </section>
+      <div class="final-actions">
+        <a class="experience-button experience-button-outline" href="./index.html">Return to Portfolio <span aria-hidden="true">↗</span></a>
+        <button class="experience-button experience-button-primary" type="button" data-revisit-journey>Revisit the Journey <span aria-hidden="true">↺</span></button>
+        <button class="experience-button experience-button-quiet" type="button" data-explore-again>Explore Again</button>
+        <button class="experience-button experience-button-quiet" type="button" data-open-reset>Reset Journey</button>
+      </div>
+    </section>
+
+    <dialog class="reset-dialog" data-reset-dialog aria-labelledby="reset-dialog-title">
+      <p class="card-eyebrow">A NEW BEGINNING</p>
+      <h2 id="reset-dialog-title">Reset your journey?</h2>
+      <p>Your completed discoveries, achievements, and hidden finds will be cleared from this browser.</p>
+      <div class="reset-dialog-actions">
+        <button class="experience-button experience-button-quiet" type="button" data-cancel-reset>Keep my progress</button>
+        <button class="experience-button experience-button-primary" type="button" data-confirm-reset>Reset Journey</button>
+      </div>
+    </dialog>
   </main>
 
   <footer class="site-footer page-wrap">

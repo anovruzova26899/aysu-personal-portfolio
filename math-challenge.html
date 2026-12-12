@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e7">
+  <meta name="description" content="Aysu's Math Challenge: ten questions to think, solve, and discover.">
+  <title>Math Challenge — Aysu Novruzova</title>
+  <link rel="stylesheet" href="./assets/css/styles.css">
+  <script src="./assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="./index.html" aria-label="Aysu Novruzova, home">
+      <span class="wordmark-mark" aria-hidden="true">A</span>
+      <span class="wordmark-name">Aysu Novruzova</span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+      <span class="menu-toggle-label">Menu</span>
+      <span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span></span>
+    </button>
+
+    <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+      <a class="nav-link" href="./index.html">Home</a>
+      <a class="nav-link" href="./about.html">About</a>
+      <a class="nav-link" href="./projects.html">Projects</a>
+      <a class="nav-link nav-link-current" href="./math-challenge.html" aria-current="page">Math Challenge</a>
+      <a class="nav-github" href="https://github.com/" target="_blank" rel="noreferrer">
+        GitHub <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="main" class="math-challenge-page">
+    <section class="math-welcome page-wrap" data-math-screen="welcome" aria-labelledby="math-welcome-title">
+      <div class="math-welcome-copy">
+        <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> A ten-question thinking journey</p>
+        <h1 id="math-welcome-title">MATH<br><em>CHALLENGE</em></h1>
+        <p class="math-welcome-subtitle">Think. Solve. Discover.</p>
+        <p class="math-welcome-description">Ready to put your mathematical thinking to the test? Explore different challenges, solve problems, and discover how far your logic can take you.</p>
+        <div class="math-welcome-actions">
+          <button class="experience-button experience-button-primary" type="button" data-math-start>Start Challenge <span aria-hidden="true">→</span></button>
+          <p><strong>10</strong> questions <span aria-hidden="true">·</span> <strong>100</strong> possible points</p>
+        </div>
+      </div>
+
+      <div class="math-illustration" aria-hidden="true">
+        <svg class="math-illustration-orbit" viewBox="0 0 420 420">
+          <circle cx="210" cy="210" r="151"></circle>
+          <ellipse cx="210" cy="210" rx="178" ry="92" transform="rotate(-32 210 210)"></ellipse>
+          <path d="M92 264 207 82l120 182H92Z"></path>
+          <circle cx="92" cy="264" r="5"></circle>
+          <circle cx="207" cy="82" r="5"></circle>
+          <circle cx="327" cy="264" r="5"></circle>
+        </svg>
+        <span class="math-illustration-equation math-equation-top">x² + y² = r²</span>
+        <span class="math-illustration-equation math-equation-side">∑ n = n(n + 1) / 2</span>
+        <span class="math-illustration-mark">∑</span>
+        <span class="math-illustration-equation math-equation-bottom">f′(x) · dx</span>
+      </div>
+    </section>
+
+    <section class="math-play page-wrap" data-math-screen="question" aria-labelledby="math-question-title" hidden>
+      <div class="math-play-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> MATH CHALLENGE</p>
+          <h1 class="math-play-title">One question at a time.</h1>
+        </div>
+        <div class="math-scoreboard" aria-label="Current game score">
+          <p><span>Score</span><strong><span data-current-score>0</span><small> / 100</small></strong></p>
+          <p><span>Correct</span><strong><span data-correct-count>0</span><small> / 10</small></strong></p>
+        </div>
+      </div>
+
+      <div class="math-progress-row">
+        <span class="math-question-count" data-question-number>1 / 10</span>
+        <span class="math-progress-caption">Questions answered</span>
+      </div>
+      <div class="math-progress-track" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" data-question-progress>
+        <span data-progress-fill></span>
+      </div>
+
+      <article class="math-question-card" aria-live="polite">
+        <div class="math-question-heading">
+          <p class="math-question-topic" data-question-topic>ALGEBRA</p>
+          <span class="math-question-ornament" aria-hidden="true">∴</span>
+        </div>
+        <h2 id="math-question-title" data-question-prompt tabindex="-1"></h2>
+        <p class="math-question-expression" data-question-expression hidden></p>
+        <div class="math-answer-grid" role="group" aria-label="Choose one answer" data-answer-options></div>
+
+        <div class="math-feedback" data-answer-feedback hidden aria-live="polite">
+          <p class="math-feedback-result" data-answer-result tabindex="-1"></p>
+          <p class="math-feedback-choice" data-answer-choice></p>
+          <div class="math-explanation">
+            <h3>How to solve it</h3>
+            <ol data-explanation-steps></ol>
+          </div>
+        </div>
+
+        <div class="math-question-actions">
+          <p>No timer. Take the time you need.</p>
+          <button class="experience-button experience-button-primary" type="button" data-next-question disabled>Next Question <span aria-hidden="true">→</span></button>
+        </div>
+      </article>
+    </section>
+
+    <section class="math-results page-wrap" data-math-screen="results" aria-labelledby="math-results-title" hidden>
+      <div class="math-results-seal" aria-hidden="true"><span>∑</span><i></i></div>
+      <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> CHALLENGE COMPLETE</p>
+      <h1 id="math-results-title" class="math-results-title" tabindex="-1">Your results.</h1>
+      <p class="math-result-category" data-result-category></p>
+      <p class="math-result-message" data-result-message></p>
+
+      <div class="math-result-stats">
+        <div><strong data-final-score>0</strong><span>Score out of 100</span></div>
+        <div><strong data-final-correct>0 / 10</strong><span>Correct answers</span></div>
+        <div><strong data-final-incorrect>0</strong><span>Incorrect answers</span></div>
+        <div><strong data-final-percentage>0%</strong><span>Result</span></div>
+      </div>
+
+      <div class="math-result-actions">
+        <button class="experience-button experience-button-outline" type="button" data-review-answers>Review Answers <span aria-hidden="true">↓</span></button>
+        <button class="experience-button experience-button-primary" type="button" data-play-again>Play Again <span aria-hidden="true">↺</span></button>
+        <a class="experience-button experience-button-quiet" href="./index.html">Return to Portfolio <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="math-review page-wrap" data-math-screen="review" aria-labelledby="math-review-title" hidden>
+      <div class="math-review-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> YOUR SOLUTIONS</p>
+          <h1 id="math-review-title" tabindex="-1">Answer Review</h1>
+          <p>Look back at your choices and follow each solution step by step.</p>
+        </div>
+        <button class="experience-button experience-button-outline" type="button" data-back-to-results>Back to Results <span aria-hidden="true">↑</span></button>
+      </div>
+      <div class="math-review-list" data-review-list></div>
+      <div class="math-review-footer">
+        <button class="experience-button experience-button-primary" type="button" data-play-again>Play Again <span aria-hidden="true">↺</span></button>
+        <a class="experience-button experience-button-quiet" href="./index.html">Return to Portfolio <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer page-wrap">
+    <a class="footer-name" href="./index.html">Aysu Novruzova</a>
+    <p>Made with curiosity <span aria-hidden="true">·</span> <span id="current-year">2026</span></p>
+    <a class="footer-top" href="#main">Back to top ↑</a>
+  </footer>
+</body>
+</html>
